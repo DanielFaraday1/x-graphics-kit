@@ -36,7 +36,7 @@
   },
   {
    "year": 2022,
-   "n_channels": 11,
+   "n_channels": 12,
    "channels": [
     "Alex Hormozi",
     "Ali Abdaal",
@@ -48,15 +48,16 @@
     "Leila Hormozi",
     "Steven Bartlett",
     "My First Million",
-    "Charlie Morgan"
+    "Charlie Morgan",
+    "Codie Sanchez"
    ],
-   "p10": 0.37504637727248635,
-   "p90": 5.290386680988185,
-   "spread": 14.105953294262871
+   "p10": 0.37168256667317223,
+   "p90": 5.1683351091574625,
+   "spread": 13.90523950428399
   },
   {
    "year": 2023,
-   "n_channels": 15,
+   "n_channels": 16,
    "channels": [
     "Alex Hormozi",
     "Ali Abdaal",
@@ -72,11 +73,12 @@
     "GaryVee",
     "Mark Tilbury",
     "Charlie Morgan",
-    "Starter Story"
+    "Starter Story",
+    "Codie Sanchez"
    ],
-   "p10": 0.3432514170846991,
-   "p90": 4.2112490804110845,
-   "spread": 12.26870122249761
+   "p10": 0.3398865420323513,
+   "p90": 4.340588377282055,
+   "spread": 12.770697984473024
   },
   {
    "year": 2024,
@@ -86,7 +88,6 @@
     "Ali Abdaal",
     "Iman Gadzhi",
     "Dan Martell",
-    "Codie Sanchez",
     "Jeremy Haynes",
     "Cole Gordon",
     "Matt Gray",
@@ -97,11 +98,12 @@
     "GaryVee",
     "Mark Tilbury",
     "Charlie Morgan",
-    "Starter Story"
+    "Starter Story",
+    "Codie Sanchez"
    ],
-   "p10": 0.40895625104108124,
+   "p10": 0.39688544279367155,
    "p90": 3.5770016260508415,
-   "spread": 8.746660839502653
+   "spread": 9.012680336351902
   },
   {
    "year": 2025,
@@ -111,7 +113,6 @@
     "Ali Abdaal",
     "Iman Gadzhi",
     "Dan Martell",
-    "Codie Sanchez",
     "Jeremy Haynes",
     "Cole Gordon",
     "Matt Gray",
@@ -122,11 +123,12 @@
     "Chris Williamson",
     "GaryVee",
     "Charlie Morgan",
-    "Starter Story"
+    "Starter Story",
+    "Codie Sanchez"
    ],
    "p10": 0.4411373138257768,
-   "p90": 4.063739614127901,
-   "spread": 9.211960735955422
+   "p90": 3.744538933541707,
+   "spread": 8.488374971201322
   }
  ],
  "channels": {
@@ -147,8 +149,8 @@
    "avatar": "https://yt3.googleusercontent.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s900-c-k-c0x00ffffff-no-rj"
   },
   "Codie Sanchez": {
-   "id": "UCdMrj5kezVrTiqZoFRqGxAg",
-   "avatar": "https://yt3.googleusercontent.com/pxXUouat5a-yr_thffZkoTNoqVpx-xyZoC7qjawhAwTeQLKb_N5LSgdOQj5fuxXOfrdhirmwoQ=s900-c-k-c0x00ffffff-no-rj"
+   "id": "UC5fI3kxC-ewZ6ZXEYgznM7g",
+   "avatar": "https://yt3.googleusercontent.com/yFw8DI2FmldbPj4_RJy15oPzxI7oos16H2LLJ62Ow9EtdjwXpSgFbhrFLq5VcBWvTUWTf-ac=s900-c-k-c0x00ffffff-no-rj"
   },
   "Jeremy Haynes": {
    "id": "UCuzbImxdBNTUeolGXpLVL0A",
@@ -197,5 +199,6 @@
  },
  "measure": "per channel and year: 90th / 10th percentile of outlier scores (views / median of 30 neighbours), median across channels with 15+ uploads that year",
  "source": "YouTube logged-out innertube via graphics/yt_free.py (Videos tab list + player endpoint), pulled 12-13 Oct 2026; e-macro/_data/dataset_frozen.json",
- "fetched": "2026-10-12"
+ "fetched": "2026-10-12",
+ "correction": "Codie Sanchez corrected on 2026-12-09: the October pull used BigDeal by Codie Sanchez (UCdMrj5kezVrTiqZoFRqGxAg) by mistake; her own channel (UC5fI3kxC-ewZ6ZXEYgznM7g) is used now, uploads to 2026-10-12, views as of 2026-12-09."
 }

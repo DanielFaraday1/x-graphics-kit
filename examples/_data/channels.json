@@ -38,11 +38,11 @@
   },
   {
    "name": "Codie Sanchez",
-   "id": "UCdMrj5kezVrTiqZoFRqGxAg",
-   "avatar": "https://yt3.googleusercontent.com/pxXUouat5a-yr_thffZkoTNoqVpx-xyZoC7qjawhAwTeQLKb_N5LSgdOQj5fuxXOfrdhirmwoQ=s900-c-k-c0x00ffffff-no-rj",
-   "subs": 746000,
-   "subs_txt": "746K",
-   "typical": 81000.0,
+   "id": "UC5fI3kxC-ewZ6ZXEYgznM7g",
+   "avatar": "https://yt3.googleusercontent.com/yFw8DI2FmldbPj4_RJy15oPzxI7oos16H2LLJ62Ow9EtdjwXpSgFbhrFLq5VcBWvTUWTf-ac=s900-c-k-c0x00ffffff-no-rj",
+   "subs": 2260000,
+   "subs_txt": "2.26M",
+   "typical": 240729.5,
    "n": 30
   },
   {
@@ -146,5 +146,6 @@
   }
  ],
  "fetched": "2026-11-22",
- "source": "vizkit channel + uploads (Videos tab, last 30 long-form uploads with views, logged-out endpoints)"
+ "source": "vizkit channel + uploads (Videos tab, last 30 long-form uploads with views, logged-out endpoints)",
+ "correction": "Codie Sanchez corrected on 2026-12-09: the October pull used BigDeal by Codie Sanchez (UCdMrj5kezVrTiqZoFRqGxAg) by mistake; her own channel (UC5fI3kxC-ewZ6ZXEYgznM7g) is used now, uploads to 2026-10-12, views as of 2026-12-09."
 }
