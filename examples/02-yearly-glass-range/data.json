@@ -1,0 +1,201 @@
+{
+ "rows": [
+  {
+   "year": 2020,
+   "n_channels": 6,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Noah Kagan",
+    "My First Million"
+   ],
+   "p10": 0.2944462220514068,
+   "p90": 4.221739164800853,
+   "spread": 14.33789550902707
+  },
+  {
+   "year": 2021,
+   "n_channels": 10,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Cole Gordon",
+    "Noah Kagan",
+    "Leila Hormozi",
+    "Steven Bartlett",
+    "My First Million",
+    "Charlie Morgan"
+   ],
+   "p10": 0.3215725455613962,
+   "p90": 5.276076176733726,
+   "spread": 16.40711015153
+  },
+  {
+   "year": 2022,
+   "n_channels": 11,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Cole Gordon",
+    "Dan Koe",
+    "Noah Kagan",
+    "Leila Hormozi",
+    "Steven Bartlett",
+    "My First Million",
+    "Charlie Morgan"
+   ],
+   "p10": 0.37504637727248635,
+   "p90": 5.290386680988185,
+   "spread": 14.105953294262871
+  },
+  {
+   "year": 2023,
+   "n_channels": 15,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Cole Gordon",
+    "Matt Gray",
+    "Dan Koe",
+    "Noah Kagan",
+    "Leila Hormozi",
+    "Steven Bartlett",
+    "My First Million",
+    "GaryVee",
+    "Mark Tilbury",
+    "Charlie Morgan",
+    "Starter Story"
+   ],
+   "p10": 0.3432514170846991,
+   "p90": 4.2112490804110845,
+   "spread": 12.26870122249761
+  },
+  {
+   "year": 2024,
+   "n_channels": 16,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Codie Sanchez",
+    "Jeremy Haynes",
+    "Cole Gordon",
+    "Matt Gray",
+    "Dan Koe",
+    "Leila Hormozi",
+    "Steven Bartlett",
+    "My First Million",
+    "GaryVee",
+    "Mark Tilbury",
+    "Charlie Morgan",
+    "Starter Story"
+   ],
+   "p10": 0.40895625104108124,
+   "p90": 3.5770016260508415,
+   "spread": 8.746660839502653
+  },
+  {
+   "year": 2025,
+   "n_channels": 16,
+   "channels": [
+    "Alex Hormozi",
+    "Ali Abdaal",
+    "Iman Gadzhi",
+    "Dan Martell",
+    "Codie Sanchez",
+    "Jeremy Haynes",
+    "Cole Gordon",
+    "Matt Gray",
+    "Dan Koe",
+    "Leila Hormozi",
+    "Steven Bartlett",
+    "My First Million",
+    "Chris Williamson",
+    "GaryVee",
+    "Charlie Morgan",
+    "Starter Story"
+   ],
+   "p10": 0.4411373138257768,
+   "p90": 4.063739614127901,
+   "spread": 9.211960735955422
+  }
+ ],
+ "channels": {
+  "Alex Hormozi": {
+   "id": "UCUyDOdBWhC1MCxEjC46d-zw",
+   "avatar": "https://yt3.googleusercontent.com/4To_zqG1x2hAszdNGNtYaNGxDOPoPA77fDlQTnLZ7ehDBCH0piv5XetKK_DAe7Uk3PY8odSCI98=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Ali Abdaal": {
+   "id": "UCoOae5nYA7VqaXzerajD0lg",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_m2xx6mCZwsyjARnkwBKJxEv0FqGxGS2NwWNkjWH__Smw=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Iman Gadzhi": {
+   "id": "UCQ4FNww3XoNgqIlkBqEAVCg",
+   "avatar": "https://yt3.googleusercontent.com/FrBCHiFRihYVpyIETRD73uxdZn4hFJjSpogTuNBeApS1tFkHpHy3LLQzE0D3kTBUfXN6hODXVw=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Dan Martell": {
+   "id": "UCA-mWX9CvCTVFWRMb9bKc9w",
+   "avatar": "https://yt3.googleusercontent.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Codie Sanchez": {
+   "id": "UCdMrj5kezVrTiqZoFRqGxAg",
+   "avatar": "https://yt3.googleusercontent.com/pxXUouat5a-yr_thffZkoTNoqVpx-xyZoC7qjawhAwTeQLKb_N5LSgdOQj5fuxXOfrdhirmwoQ=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Jeremy Haynes": {
+   "id": "UCuzbImxdBNTUeolGXpLVL0A",
+   "avatar": "https://yt3.googleusercontent.com/sJka-yKGt0LWdmIUUJH3BaoVMMA0BA9fWbat3d7bVqXcPqCC5L8oqvCXGbIrNwfs_pJ4HcPI_Js=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Cole Gordon": {
+   "id": "UCemqii1eP-fVgijqOqqyFvg",
+   "avatar": "https://yt3.googleusercontent.com/-nv0v0Y9l__sPD_lFhmXfPbGEmefjEr60LmrJCf97Xum6xH2Gsy9G2jE3mla7cnnfYdeenoeIw=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Matt Gray": {
+   "id": "UChYHKRass0kZvBkVKQuZElQ",
+   "avatar": "https://yt3.googleusercontent.com/W_GKaSoEuny3REkdSVW-AD6wcB_z5Ltr3hY_Mos94yDKlFLupVnJ6Gf8w1YfjEGps2nr62fB=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Dan Koe": {
+   "id": "UCWXYDYv5STLk-zoxMP2I1Lw",
+   "avatar": "https://yt3.googleusercontent.com/B4XuOHeo6s6XAbi85LUXK70itVCivYf63Bw5u1gHz-HmN2-cmgbVvAM_B8j2SAzxtbeYJT4RfA=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Leila Hormozi": {
+   "id": "UCxCcu9pet4dljrBLf8R5nwA",
+   "avatar": "https://yt3.googleusercontent.com/kW3IBBCqYDJwnML9rubaYEZZsxQ0SFmSXPNj5lHyHbQ8IYuRyevOwVXvVAfoq71FdI7HTHicxA=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Steven Bartlett": {
+   "id": "UCGq-a57w-aPwyi3pW7XLiHw",
+   "avatar": "https://yt3.googleusercontent.com/JHCZDz37bsTmwoE1o4LEodF5vhsHfk29kCEauDTFr27-7hHXsHHvvWGzcG77v32ERrkpfInkGQ=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "My First Million": {
+   "id": "UCyaN6mg5u8Cjy2ZI4ikWaug",
+   "avatar": "https://yt3.googleusercontent.com/BZUEtMBQyhsDlobpQl4esoPOLwz1uh_B8M5QsxWoGAaEpHkTnWhsqH5tukqBXrTEo-50UYwB0A=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Chris Williamson": {
+   "id": "UCIaH-gZIVC432YRjNVvnyCA",
+   "avatar": "https://yt3.googleusercontent.com/ytc/AIdro_mmN30Y4ap7dtPfLw8Algolz_LGtHHpTJxa-qAw-MCQpdo=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "GaryVee": {
+   "id": "UCctXZhXmG-kf3tlIXgVZUlw",
+   "avatar": "https://yt3.googleusercontent.com/zKI3aWmfoKkn1zZhwHAxp9KruXKFYKFuzW3jzQInHD34d15RaCZq-JMdjcP5dj9j3MW2horc=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Charlie Morgan": {
+   "id": "UCfy5nKT8TAT8UEBuddHveFg",
+   "avatar": "https://yt3.googleusercontent.com/8-WNi4PuGLoBiMBnuofQXg159QyaM4GEpQCnHoOwEwcRxDyk8Mm6TV-OYh88LczAypgZ63nB=s900-c-k-c0x00ffffff-no-rj"
+  },
+  "Starter Story": {
+   "id": "UChhw6DlKKTQ9mYSpTfXUYqA",
+   "avatar": "https://yt3.googleusercontent.com/FbXXhP5yCeqnwGyq6X10dcS7I-_C2BHslNRpLSIRZ5RqzvNdG9X7l8znHQ7fKcXxfGkjpzDMlg=s900-c-k-c0x00ffffff-no-rj"
+  }
+ },
+ "measure": "per channel and year: 90th / 10th percentile of outlier scores (views / median of 30 neighbours), median across channels with 15+ uploads that year",
+ "source": "YouTube logged-out innertube via graphics/yt_free.py (Videos tab list + player endpoint), pulled 12-13 Oct 2026; e-macro/_data/dataset_frozen.json",
+ "fetched": "2026-10-12"
+}

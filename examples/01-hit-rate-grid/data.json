@@ -1,0 +1,710 @@
+{
+ "channel": {
+  "name": "Matt Gray",
+  "id": "UChYHKRass0kZvBkVKQuZElQ",
+  "avatar": "https://yt3.googleusercontent.com/W_GKaSoEuny3REkdSVW-AD6wcB_z5Ltr3hY_Mos94yDKlFLupVnJ6Gf8w1YfjEGps2nr62fB=s900-c-k-c0x00ffffff-no-rj",
+  "subs_txt": "292K"
+ },
+ "window": "long-form uploads 2025-10-01 to 2026-09-12 (30+ days old)",
+ "outlier": "views / median of the 30 neighbouring uploads",
+ "videos": [
+  {
+   "id": "6V4y0AX69h4",
+   "title": "the psychology of building a brand everyone loves",
+   "views": 473612,
+   "os": 20.84,
+   "published": "2025-10-03",
+   "length_s": 921
+  },
+  {
+   "id": "d4rfkMDmD2E",
+   "title": "the smartest people have these 8 rare traits in common",
+   "views": 9514,
+   "os": 0.42,
+   "published": "2025-10-07",
+   "length_s": 1041
+  },
+  {
+   "id": "0O9R2xbZTYE",
+   "title": "how to get ahead of 99% of people with AI",
+   "views": 102989,
+   "os": 4.53,
+   "published": "2025-10-10",
+   "length_s": 909
+  },
+  {
+   "id": "UaGCN7DWY0k",
+   "title": "I’m 35. If you’re in your 30s or 40s watch this.",
+   "views": 14947,
+   "os": 0.65,
+   "published": "2025-10-15",
+   "length_s": 1964
+  },
+  {
+   "id": "iemuHxed0nY",
+   "title": "success is hard until you build systems like this",
+   "views": 580924,
+   "os": 25.14,
+   "published": "2025-10-17",
+   "length_s": 834
+  },
+  {
+   "id": "N_Ly3Ps9RGw",
+   "title": "how to (quietly) change your life with DEEP WORK",
+   "views": 22984,
+   "os": 0.9,
+   "published": "2025-10-21",
+   "length_s": 772
+  },
+  {
+   "id": "3z_LwvBTH_M",
+   "title": "how to speak clearly and articulate your thoughts better than 99% of people",
+   "views": 8266,
+   "os": 0.32,
+   "published": "2025-10-25",
+   "length_s": 811
+  },
+  {
+   "id": "ciV-FH9zRnQ",
+   "title": "how I gained 950,000 Instagram followers (copy this system)",
+   "views": 153075,
+   "os": 6.35,
+   "published": "2025-10-28",
+   "length_s": 1743
+  },
+  {
+   "id": "W8EN0tGCknM",
+   "title": "why overthinkers make no progress (and how to fix it)",
+   "views": 9407,
+   "os": 0.37,
+   "published": "2025-10-31",
+   "length_s": 887
+  },
+  {
+   "id": "fSVzyu7ootU",
+   "title": "CEO explains: why you’re wasting 60+ hours every week",
+   "views": 24947,
+   "os": 1.02,
+   "published": "2025-11-04",
+   "length_s": 817
+  },
+  {
+   "id": "-eS14mBhnhA",
+   "title": "how to force yourself to be consistent and do hard things",
+   "views": 559934,
+   "os": 23.24,
+   "published": "2025-11-07",
+   "length_s": 776
+  },
+  {
+   "id": "17vyhhpv5Og",
+   "title": "fixing their $80K/month coaching offer to unlock $250K/month",
+   "views": 10225,
+   "os": 0.4,
+   "published": "2025-11-11",
+   "length_s": 1545
+  },
+  {
+   "id": "t4cIdOrc5j0",
+   "title": "why systems thinking is the most powerful skill (copy me)",
+   "views": 34176,
+   "os": 1.48,
+   "published": "2025-11-14",
+   "length_s": 1054
+  },
+  {
+   "id": "kccLg9BWP30",
+   "title": "how to create content so fast it feels illegal (with AI)",
+   "views": 26076,
+   "os": 1.08,
+   "published": "2025-11-18",
+   "length_s": 1457
+  },
+  {
+   "id": "99UKPcsiKF4",
+   "title": "social media is about to change forever. here's how to get ahead.",
+   "views": 85491,
+   "os": 3.37,
+   "published": "2025-11-22",
+   "length_s": 995
+  },
+  {
+   "id": "t2wHK7pHO3I",
+   "title": "22 books to make you smarter than 99% of people",
+   "views": 34763,
+   "os": 1.34,
+   "published": "2025-11-26",
+   "length_s": 1371
+  },
+  {
+   "id": "3k__0mr9HxA",
+   "title": "4 blindspots that quietly kill growing businesses",
+   "views": 3178,
+   "os": 0.11,
+   "published": "2025-11-30",
+   "length_s": 1028
+  },
+  {
+   "id": "k82KwZVEWEQ",
+   "title": "how to build a personal brand so magnetic they beg to buy",
+   "views": 33197,
+   "os": 1.17,
+   "published": "2025-12-02",
+   "length_s": 1428
+  },
+  {
+   "id": "xnD2dQ9nxlo",
+   "title": "how you can use ChatGPT to blow up your business",
+   "views": 9516,
+   "os": 0.3,
+   "published": "2025-12-05",
+   "length_s": 804
+  },
+  {
+   "id": "0H4uouOn7lI",
+   "title": "how to BEAT the new LinkedIn algorithm in 16 minutes",
+   "views": 294045,
+   "os": 10.37,
+   "published": "2025-12-09",
+   "length_s": 1007
+  },
+  {
+   "id": "LHpS8lulAQc",
+   "title": "these 6 Al skills will get you ahead of 99% of people",
+   "views": 45324,
+   "os": 1.75,
+   "published": "2025-12-12",
+   "length_s": 1110
+  },
+  {
+   "id": "IqSPqECzHCk",
+   "title": "how I use AI to run my company (in just 7 steps)",
+   "views": 25822,
+   "os": 0.81,
+   "published": "2025-12-16",
+   "length_s": 1101
+  },
+  {
+   "id": "313KqLZzlM8",
+   "title": "the smartest way to make money on instagram in 2026",
+   "views": 12992,
+   "os": 0.4,
+   "published": "2025-12-19",
+   "length_s": 1038
+  },
+  {
+   "id": "jfk79DkNksw",
+   "title": "how to REINVENT your identity for 2026 (the COMPLETE life audit)",
+   "views": 113454,
+   "os": 3.61,
+   "published": "2025-12-23",
+   "length_s": 1852
+  },
+  {
+   "id": "XjS9UMMS0X0",
+   "title": "how to think like a top 1% CEO",
+   "views": 7552,
+   "os": 0.23,
+   "published": "2025-12-27",
+   "length_s": 1487
+  },
+  {
+   "id": "Q62D9NepSmE",
+   "title": "how to make 2026 the best year: reset with a FULL SYSTEM for 2026",
+   "views": 22895,
+   "os": 0.7,
+   "published": "2025-12-31",
+   "length_s": 1423
+  },
+  {
+   "id": "nDr4al8hnec",
+   "title": "AI CEO: how I design a business that runs itself",
+   "views": 9396,
+   "os": 0.3,
+   "published": "2026-01-03",
+   "length_s": 1177
+  },
+  {
+   "id": "1EOUCW_Pdag",
+   "title": "how to build a high-performing sales team in 2026",
+   "views": 5031,
+   "os": 0.15,
+   "published": "2026-01-06",
+   "length_s": 1466
+  },
+  {
+   "id": "aJjZGCiJhzo",
+   "title": "give me 15min and I'll teach you how to make $1M with content",
+   "views": 34273,
+   "os": 1.21,
+   "published": "2026-01-09",
+   "length_s": 866
+  },
+  {
+   "id": "CQVBR5oVc-A",
+   "title": "business is hard until you design it like this",
+   "views": 162328,
+   "os": 5.16,
+   "published": "2026-01-13",
+   "length_s": 1826
+  },
+  {
+   "id": "Tk-qgosjoYM",
+   "title": "copy this X posting strategy, it’ll get you 368,000 followers",
+   "views": 30610,
+   "os": 1.05,
+   "published": "2026-01-17",
+   "length_s": 1170
+  },
+  {
+   "id": "9oRWxopIQ9o",
+   "title": "if you don’t understand Elon Musk, you don’t understand business",
+   "views": 137061,
+   "os": 5.59,
+   "published": "2026-01-20",
+   "length_s": 1204
+  },
+  {
+   "id": "tyOrpQelKUA",
+   "title": "money habits I stole from 7 billionaires (that made me rich)",
+   "views": 116926,
+   "os": 4.77,
+   "published": "2026-01-24",
+   "length_s": 979
+  },
+  {
+   "id": "BDkA0xnVht4",
+   "title": "I helped Sam Kolder turn his creative genius into a scalable business",
+   "views": 36473,
+   "os": 1.49,
+   "published": "2026-01-28",
+   "length_s": 1448
+  },
+  {
+   "id": "Ehi4jDM0FqY",
+   "title": "how to make millions on social media (in 5 simple steps)",
+   "views": 19762,
+   "os": 0.7,
+   "published": "2026-01-30",
+   "length_s": 1104
+  },
+  {
+   "id": "QFJQ5yuj7f4",
+   "title": "once you clone yourself with AI, everything changes",
+   "views": 11076,
+   "os": 0.45,
+   "published": "2026-02-03",
+   "length_s": 1438
+  },
+  {
+   "id": "uyeRi2Lc954",
+   "title": "The 5 levels of business in 12 minutes",
+   "views": 140161,
+   "os": 6.57,
+   "published": "2026-02-06",
+   "length_s": 758
+  },
+  {
+   "id": "y5qOMlrpyis",
+   "title": "how to build a brand that becomes impossible to ignore",
+   "views": 32288,
+   "os": 1.51,
+   "published": "2026-02-10",
+   "length_s": 1517
+  },
+  {
+   "id": "L0hb2o3X7Dg",
+   "title": "how to build a personal brand so magnetic they beg to buy",
+   "views": 75163,
+   "os": 3.52,
+   "published": "2026-02-13",
+   "length_s": 1083
+  },
+  {
+   "id": "mQKYrljc5pg",
+   "title": "how to package your expertise for premium pricing",
+   "views": 19633,
+   "os": 0.85,
+   "published": "2026-02-17",
+   "length_s": 1141
+  },
+  {
+   "id": "Zv7wsu6n7Pw",
+   "title": "how to become a storytelling genius (the addiction framework)",
+   "views": 23189,
+   "os": 1.09,
+   "published": "2026-02-20",
+   "length_s": 940
+  },
+  {
+   "id": "yId2fdenjK4",
+   "title": "the AI system that replaced my to-do lists",
+   "views": 16316,
+   "os": 0.7,
+   "published": "2026-02-25",
+   "length_s": 931
+  },
+  {
+   "id": "Jp91F_Opl7E",
+   "title": "become addicted to discipline in 14 minutes",
+   "views": 64439,
+   "os": 2.77,
+   "published": "2026-02-27",
+   "length_s": 823
+  },
+  {
+   "id": "KNFKvvcbjR8",
+   "title": "2026 viral Instagram blueprint (for growth + conversions)",
+   "views": 10545,
+   "os": 0.39,
+   "published": "2026-03-03",
+   "length_s": 729
+  },
+  {
+   "id": "RwMtod7yfqA",
+   "title": "how to make millions from content without going viral",
+   "views": 108349,
+   "os": 5.05,
+   "published": "2026-03-06",
+   "length_s": 1069
+  },
+  {
+   "id": "lkvwy0QNf18",
+   "title": "once you understand this, you’ll get more done with less effort",
+   "views": 17925,
+   "os": 0.83,
+   "published": "2026-03-10",
+   "length_s": 712
+  },
+  {
+   "id": "_5KFYDTDVNI",
+   "title": "why the smartest creators focus on packaging first",
+   "views": 8040,
+   "os": 0.41,
+   "published": "2026-03-13",
+   "length_s": 1058
+  },
+  {
+   "id": "2zkjWl6WaGQ",
+   "title": "I posted 3,000+ times on social media (here’s what actually works)",
+   "views": 9740,
+   "os": 0.52,
+   "published": "2026-03-17",
+   "length_s": 790
+  },
+  {
+   "id": "9TLsmDBh6lU",
+   "title": "how to manage your time like a CEO",
+   "views": 103131,
+   "os": 6.18,
+   "published": "2026-03-20",
+   "length_s": 1003
+  },
+  {
+   "id": "5Gbkd7xp6Mg",
+   "title": "what makes you irreplaceable when AI kills most businesses?",
+   "views": 17060,
+   "os": 1.16,
+   "published": "2026-03-25",
+   "length_s": 1724
+  },
+  {
+   "id": "7rdhtqSz0O8",
+   "title": "the exact personal brand strategy that makes them beg to buy",
+   "views": 12629,
+   "os": 0.86,
+   "published": "2026-03-27",
+   "length_s": 986
+  },
+  {
+   "id": "kb8ev3x6Kf0",
+   "title": "how to grow your business with a personal brand",
+   "views": 13106,
+   "os": 0.91,
+   "published": "2026-03-31",
+   "length_s": 841
+  },
+  {
+   "id": "GxR4JS5nE0U",
+   "title": "how i'd start and scale a profitable business in 2026",
+   "views": 56167,
+   "os": 4.85,
+   "published": "2026-04-03",
+   "length_s": 1087
+  },
+  {
+   "id": "Pv-Bi6etxr0",
+   "title": "the secret to scaling a business without losing yourself",
+   "views": 3764,
+   "os": 0.29,
+   "published": "2026-04-07",
+   "length_s": 622
+  },
+  {
+   "id": "ohqjbfLj-6o",
+   "title": "the genius decision most founders are too scared to make",
+   "views": 23302,
+   "os": 2.3,
+   "published": "2026-04-10",
+   "length_s": 916
+  },
+  {
+   "id": "s97eNGNLLmQ",
+   "title": "90% of you are not ready to compete with AI",
+   "views": 3708,
+   "os": 0.37,
+   "published": "2026-04-17",
+   "length_s": 1280
+  },
+  {
+   "id": "7KnIaB5GTDA",
+   "title": "If I Wanted to Build a Personal Brand In 2026, I’d Do This",
+   "views": 104968,
+   "os": 12.04,
+   "published": "2026-04-21",
+   "length_s": 1039
+  },
+  {
+   "id": "q7PGsuqjQdE",
+   "title": "5 Levels Of Discipline (Most People Stop at Level 1)",
+   "views": 82261,
+   "os": 10.26,
+   "published": "2026-04-24",
+   "length_s": 946
+  },
+  {
+   "id": "7c_vMHVq6io",
+   "title": "the psychology of selling anything",
+   "views": 7024,
+   "os": 0.81,
+   "published": "2026-04-28",
+   "length_s": 616
+  },
+  {
+   "id": "g_5tVc9koJI",
+   "title": "how to turn views into clients so fast it feels illegal",
+   "views": 5685,
+   "os": 0.71,
+   "published": "2026-05-01",
+   "length_s": 698
+  },
+  {
+   "id": "5BDL8VHp2W0",
+   "title": "how to build a marketing team in 2026 (personal media company playbook)",
+   "views": 9394,
+   "os": 1.25,
+   "published": "2026-05-05",
+   "length_s": 787
+  },
+  {
+   "id": "6AAjWeffBdI",
+   "title": "if you think I have it “figured out”, watch this",
+   "views": 2471,
+   "os": 0.33,
+   "published": "2026-05-08",
+   "length_s": 646
+  },
+  {
+   "id": "se4rp_VAUMk",
+   "title": "how I’m automating 97% of my business with AI",
+   "views": 6945,
+   "os": 0.93,
+   "published": "2026-05-12",
+   "length_s": 553
+  },
+  {
+   "id": "oOQQP5Yi6Yg",
+   "title": "how to plan a whole month of content (in 7 steps)",
+   "views": 6419,
+   "os": 0.92,
+   "published": "2026-05-15",
+   "length_s": 1318
+  },
+  {
+   "id": "mUBomP0Kpcg",
+   "title": "why your content gets views but makes $0.00 (learn how to fix it)",
+   "views": 3012,
+   "os": 0.43,
+   "published": "2026-05-19",
+   "length_s": 903
+  },
+  {
+   "id": "rkGLJybQDq4",
+   "title": "how I became consistently profitable (the founder OS code)",
+   "views": 2490,
+   "os": 0.36,
+   "published": "2026-05-21",
+   "length_s": 1002
+  },
+  {
+   "id": "NMQ8CkBXrSA",
+   "title": "if you think like an artist, you will become impossible to ignore",
+   "views": 2694,
+   "os": 0.39,
+   "published": "2026-05-22",
+   "length_s": 624
+  },
+  {
+   "id": "I4WNDfPf1_Y",
+   "title": "if your content gets views but no clients, do this",
+   "views": 5064,
+   "os": 0.73,
+   "published": "2026-05-26",
+   "length_s": 853
+  },
+  {
+   "id": "3Bfx4osqbfE",
+   "title": "I built a complete “business operating system” using claude code",
+   "views": 55442,
+   "os": 8.2,
+   "published": "2026-05-29",
+   "length_s": 1141
+  },
+  {
+   "id": "XWOsLExQeVM",
+   "title": "how to become so magnetic your clients chase you",
+   "views": 3595,
+   "os": 0.51,
+   "published": "2026-06-02",
+   "length_s": 878
+  },
+  {
+   "id": "WA3xMnN8kA0",
+   "title": "I built a social media machine for a $7M roofing founder",
+   "views": 6879,
+   "os": 0.98,
+   "published": "2026-06-09",
+   "length_s": 1590
+  },
+  {
+   "id": "kCSV-WZEu9s",
+   "title": "how to build a personal brand so powerful people beg to buy",
+   "views": 7988,
+   "os": 1.14,
+   "published": "2026-06-12",
+   "length_s": 1049
+  },
+  {
+   "id": "iPBVAKDa7FA",
+   "title": "I built a complete operating system for a $4M business (copy this)",
+   "views": 4201,
+   "os": 0.56,
+   "published": "2026-06-16",
+   "length_s": 567
+  },
+  {
+   "id": "b1Z2nl9vIik",
+   "title": "how to build a brand AI can't copy",
+   "views": 53340,
+   "os": 7.64,
+   "published": "2026-06-19",
+   "length_s": 1103
+  },
+  {
+   "id": "dY3c8YNe2Vg",
+   "title": "how to manage your health like a CEO",
+   "views": 4363,
+   "os": 0.54,
+   "published": "2026-06-24",
+   "length_s": 632
+  },
+  {
+   "id": "Hd7zlV0sDXU",
+   "title": "How I gained 914,000 LinkedIn followers (and made $1.2M/month)",
+   "views": 10106,
+   "os": 1.35,
+   "published": "2026-06-28",
+   "length_s": 842
+  },
+  {
+   "id": "5_EGJ1pcRkU",
+   "title": "I built a content machine that runs itself with Claude Code",
+   "views": 6645,
+   "os": 0.83,
+   "published": "2026-07-03",
+   "length_s": 897
+  },
+  {
+   "id": "SNgjjhQElq0",
+   "title": "your goals keep failing until you run this meeting",
+   "views": 27183,
+   "os": 3.64,
+   "published": "2026-07-07",
+   "length_s": 955
+  },
+  {
+   "id": "wSCsr4gN9ug",
+   "title": "why grinding harder won't build you wealth",
+   "views": 5480,
+   "os": 0.67,
+   "published": "2026-07-14",
+   "length_s": 796
+  },
+  {
+   "id": "lRe3iKyAXQA",
+   "title": "If You Only Watch One Personal Brand Video, Make It This",
+   "views": 136713,
+   "os": 16.92,
+   "published": "2026-07-22",
+   "length_s": 931
+  },
+  {
+   "id": "RMdcJt9gM7A",
+   "title": "If I Wanted to Build a Personal Brand, I'd Do This",
+   "views": 19932,
+   "os": 2.44,
+   "published": "2026-07-30",
+   "length_s": 771
+  },
+  {
+   "id": "OarEwyrcc68",
+   "title": "The 7 Laws of a Personal Brand Everyone Loves",
+   "views": 5721,
+   "os": 0.57,
+   "published": "2026-08-07",
+   "length_s": 716
+  },
+  {
+   "id": "12MVv0PxFgI",
+   "title": "Personal Branding Is Hard Until You Build Systems Like This",
+   "views": 27309,
+   "os": 2.71,
+   "published": "2026-08-14",
+   "length_s": 618
+  },
+  {
+   "id": "-8J5MBHz_fU",
+   "title": "How To Turn Your Passion Into a High Ticket Offer",
+   "views": 11592,
+   "os": 1.15,
+   "published": "2026-08-21",
+   "length_s": 1884
+  },
+  {
+   "id": "ongt5tdwz38",
+   "title": "How To Get Everything You Know Into Everything You Publish",
+   "views": 10085,
+   "os": 1.0,
+   "published": "2026-08-28",
+   "length_s": 1525
+  },
+  {
+   "id": "oeOyZo71zwU",
+   "title": "give me 14 minutes and I'll fix the reason your brand makes no money",
+   "views": 12792,
+   "os": 1.27,
+   "published": "2026-09-04",
+   "length_s": 843
+  },
+  {
+   "id": "nSCOuKz7F7g",
+   "title": "This $6M Business Owner Asked Me How To Hit $10M With Content",
+   "views": 17633,
+   "os": 1.74,
+   "published": "2026-09-11",
+   "length_s": 1562
+  }
+ ],
+ "source": "YouTube logged-out innertube via graphics/yt_free.py (Videos tab list + player endpoint), pulled 12-13 Oct 2026; e-macro/_data/dataset_frozen.json",
+ "fetched": "2026-10-12"
+}

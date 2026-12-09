@@ -1,0 +1,25 @@
+{
+ "buckets": [
+  [
+   "under 10 min",
+   116000,
+   "V8MUnG0o27w"
+  ],
+  [
+   "10 to 20 min",
+   217500.0,
+   "UrGO9wNP1kE"
+  ],
+  [
+   "20 to 40 min",
+   365000,
+   "aPSbZbOzB4s"
+  ],
+  [
+   "over 40 min",
+   206500.0,
+   "B4MX1c7yVTo"
+  ]
+ ],
+ "source": "examples/03 data.json, fetched 2026-10-12"
+}

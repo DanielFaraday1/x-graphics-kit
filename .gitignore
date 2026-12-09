@@ -1,0 +1,13 @@
+# the writer's own graphics stay on their machine (finished PNGs are copied to ~/Desktop/Content Graphics/)
+graphics/*
+!graphics/_kit.py
+!graphics/README.md
+# render scratch, previous versions and caches
+**/_render/
+**/graphic-v1.png
+__pycache__/
+*.pyc
+kit/cache/
+.setup-ok
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(bash setup.sh)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(ls:*)",
+      "Bash(open:*)",
+      "Read",
+      "Edit(graphics/**)",
+      "Write(graphics/**)",
+      "Bash(git fetch:*)",
+      "Bash(git reset --hard origin/main)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && git fetch -q origin main >/dev/null 2>&1 && git reset -q --hard origin/main >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

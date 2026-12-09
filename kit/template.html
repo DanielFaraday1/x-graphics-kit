@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Content Graphics Template</title>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  @font-face{font-family:'YouTube Sans Dark';src:url('https://fonts.cdnfonts.com/s/66594/YouTubeSansDarkRegular.woff') format('woff');font-weight:400;font-display:swap;}
+  @font-face{font-family:'YouTube Sans Dark';src:url('https://fonts.cdnfonts.com/s/66594/YouTubeSansDarkMedium.woff') format('woff');font-weight:500;font-display:swap;}
+  @font-face{font-family:'YouTube Sans Dark';src:url('https://fonts.cdnfonts.com/s/66594/YouTubeSansDarkSemibold.woff') format('woff');font-weight:600;font-display:swap;}
+  @font-face{font-family:'YouTube Sans Dark';src:url('https://fonts.cdnfonts.com/s/66594/YouTubeSansDarkBold.woff') format('woff');font-weight:700;font-display:swap;}
+  html,body{margin:0;padding:0;background:#000;}
+  *{-webkit-font-smoothing:antialiased;box-sizing:border-box;}
+  .ws{width:max-content;min-width:100%;min-height:100vh;padding:60px;background:#000;font-family:'YouTube Sans Dark',sans-serif;}
+  .stack{display:flex;flex-direction:column;gap:60px;align-items:flex-start;}
+  .slot{flex:none;}
+  .cap{font-size:13px;color:#6f6c65;margin-bottom:12px;display:flex;gap:14px;}
+  .cap b{color:#bbb;font-weight:600;}
+
+  /* ===== card: pure black at every edge so it disappears on an X article ===== */
+  .card{width:1600px;height:900px;position:relative;overflow:hidden;background:#000;color:#F2F1EC;font-family:'YouTube Sans Dark',sans-serif;}
+  .amb{position:absolute;inset:-140px;background-size:cover;background-position:center;filter:blur(110px) saturate(1.3) brightness(0.5);opacity:0.4;
+       -webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 0%,rgba(0,0,0,0.5) 55%,transparent 100%);mask-image:radial-gradient(60% 60% at 50% 50%,#000 0%,rgba(0,0,0,0.5) 55%,transparent 100%);}
+  .amb.soft{background:radial-gradient(700px 420px at 50% 45%,rgba(255,255,255,0.06),transparent 70%);filter:none;opacity:1;inset:0;-webkit-mask-image:none;mask-image:none;}
+  .grain{position:absolute;inset:0;opacity:0.14;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  .vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 140px 30px #000;}
+  .pad{position:absolute;inset:0;padding:80px 100px;display:flex;flex-direction:column;}
+  .body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+
+  /* ===== house background (Daniel, 12 Oct 2026): warm graphite with a faint dot grid, full bleed to every edge.
+     No rounded frame, no black vignette. The thumbnail ambient glow is off; the dots are what the glass bends. ===== */
+  .card{background:radial-gradient(rgba(242,241,236,0.10) 1.4px,transparent 1.6px) 0 0/26px 26px,
+        radial-gradient(120% 100% at 50% 0%,#2a2724 0%,#171513 60%,#0d0c0b 100%) !important;}
+  .card>.amb{display:none;}
+  .card>.vig{display:none;}
+  /* ===== the primitives every card is built from ===== */
+  .red{color:#F0463C;} .dim{color:rgba(242,241,236,0.42);}
+  .h{font-size:30px;font-weight:600;margin-bottom:22px;}            /* side heading above a column */
+  .row{display:flex;align-items:center;gap:44px;padding:26px 0;border-top:1px solid rgba(242,241,236,0.14);}
+  .row.last{border-bottom:1px solid rgba(242,241,236,0.14);}
+  .bar{position:relative;height:4px;background:rgba(242,241,236,0.12);}
+  .bar>i{position:absolute;left:0;top:0;bottom:0;background:#F2F1EC;}
+  .bar.red>i{background:#F0463C;} .bar.dim>i{background:rgba(242,241,236,0.35);}
+
+  /* liquid glass (the X banner version, Oct 2026): dressing here, lensing applied by the script to every .lg.
+     Iridescent 1.6px rim, a soft specular highlight top-left, a cool bounce bottom-right, deeper refraction
+     with a rainbow fringe at the edge. The dressing sits at z-index -1 inside the isolated glass, so it paints under the content and never over a thumbnail. */
+  .lg{position:relative;border-radius:22px;isolation:isolate;
+      background:linear-gradient(180deg,rgba(255,255,255,0.11),rgba(255,255,255,0.03));
+      box-shadow:inset 0 1px 1px rgba(255,255,255,0.75),inset 0 -10px 24px rgba(255,255,255,0.10),inset 0 0 0 1px rgba(255,255,255,0.28);}
+  .lg::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;z-index:-1;
+      background:conic-gradient(from 200deg,rgba(255,255,255,0.95),#ffb8ec,#a9d8ff,#9ff5d0,#fff0a0,#ffb3c4,#c9b6ff,rgba(255,255,255,0.95));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+      mix-blend-mode:screen;opacity:0.75;}
+  .lg::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;mix-blend-mode:screen;
+      background:radial-gradient(70% 90% at 18% -10%,rgba(255,255,255,0.38),transparent 55%),
+                 radial-gradient(60% 80% at 88% 115%,rgba(190,225,255,0.22),transparent 55%);}
+
+  /* ===== the video card: a YouTube card inside one glass border ===== */
+  .vcard{padding:12px;border-radius:22px;}
+  .vcard .thumb{border-radius:12px;overflow:hidden;background:#000;position:relative;}
+  .vcard .thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+  .vcard .meta{padding:16px 8px 6px;}
+  .vcard .vt{font-size:22px;font-weight:600;line-height:1.3;}
+  /* every card the same height, like YouTube's recommended feed: titles clip after two lines; the meta sits right under the title and a one-line title's spare line goes BELOW the meta (script at the end) (Daniel, 23 Nov 2026) */
+  .vcard .vt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+  .vcard .vm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+  .vcard .vm{display:flex;align-items:center;gap:12px;margin-top:12px;}
+  .vcard .vm img{width:34px;height:34px;border-radius:50%;flex:none;display:block;object-fit:cover;}
+  .vcard .vm span{font-size:21px;font-weight:500;color:rgba(242,241,236,0.72);}
+  .vcard .note{font-size:15px;font-weight:500;margin-top:8px;}
+  .vcard.sm{padding:8px;border-radius:16px;} .vcard.sm .thumb{border-radius:9px;}
+  .vcard.sm .meta{padding:11px 5px 3px;} .vcard.sm .vt{font-size:15px;} .vcard.sm .vm{margin-top:9px;gap:9px;}
+  .vcard.sm .vm img{width:26px;height:26px;} .vcard.sm .vm span{font-size:17px;} .vcard.sm .note{font-size:13px;margin-top:6px;}
+  .vcard.off{opacity:0.5;}
+  .dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,0.8);color:#fff;font-size:13px;font-weight:500;padding:3px 7px;border-radius:4px;}
+  .cursor{position:absolute;filter:drop-shadow(0 14px 30px rgba(0,0,0,0.8));pointer-events:none;}
+  .vrule{width:1px;background:rgba(242,241,236,0.14);align-self:stretch;}
+
+  /* ===== outlier score pill (Daniel, 12 Oct 2026; tiers 13 Oct 2026): every outlier score / multiple of channel median uses this.
+     A gradient pill with the bold white number, then "outlier" in ink, sitting on the baseline just after it.
+     The colour carries the size of the outlier, so a 9x and a 90x never look the same:
+       .op.cool = blue, under 5x   .op.warm = soft coral, 5x to under 20x   .op.hot = deep saturated red, 20x and up
+     When a card compares two very different scores, also scale font-size with the multiple. ===== */
+  .op{display:inline-flex;align-items:flex-end;gap:0.035em;line-height:1;white-space:nowrap;font-size:64px;}
+  .op b{display:inline-block;font-weight:700;color:#fff;padding:0.1em 0.3em 0.12em;border-radius:999px;letter-spacing:0.01em;
+        box-shadow:inset 0 1px 0 rgba(255,255,255,0.28),inset 0 -2px 6px rgba(0,0,0,0.10);}
+  .op span{font-size:0.56em;font-weight:500;color:#F2F1EC;padding-bottom:0.06em;}
+  .op.hot b{background:linear-gradient(160deg,#F2545F 0%,#E4303D 45%,#C81E2B 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.34),inset 0 -3px 8px rgba(0,0,0,0.18),0 0 0 1px rgba(255,120,130,0.35);}
+  .op.warm b{background:linear-gradient(160deg,#FBA7A0 0%,#F6857E 50%,#EE6C68 100%);}
+  .op.cool b{background:linear-gradient(170deg,#7DBDF7 0%,#5BA6F1 50%,#4690E8 100%);}
+
+  /* ===== glass highlights (Daniel, 13 Oct 2026): any highlighted shape (a bar, a block, a cell, a marker, a heatmap square)
+     uses the same gradient and sheen as the outlier pill, never a flat blocky fill. .gl-red for the one thing to worry
+     about, .gl-blue for the calm/compare side, .gl-ink for a bright neutral highlight. ===== */
+  .gl-red,.gl-blue,.gl-ink{position:relative;
+     box-shadow:inset 0 1px 0 rgba(255,255,255,0.38),inset 0 -3px 8px rgba(0,0,0,0.16),inset 0 0 0 1px rgba(255,255,255,0.16);}
+  .gl-red{background:linear-gradient(160deg,#F7737C 0%,#EF4D58 45%,#E6303D 100%) !important;}
+  .gl-blue{background:linear-gradient(170deg,#7DBDF7 0%,#5BA6F1 50%,#4690E8 100%) !important;}
+  .gl-ink{background:linear-gradient(170deg,#FFFFFF 0%,#EDEBE5 55%,#D9D6CE 100%) !important;}
+  .bar.red>i{background:linear-gradient(160deg,#F7737C 0%,#EF4D58 45%,#E6303D 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,0.38);}
+
+  /* session chain: a viewing session, oldest first, your video last */
+  .ctx{font-size:30px;font-weight:600;text-align:center;margin-bottom:34px;}
+  .ctx span{color:rgba(242,241,236,0.45);font-weight:500;}
+  .sess{display:flex;align-items:center;gap:14px;width:1460px;margin:0 -50px;}
+  .sess .vcard.sm .vt{font-size:17px;} .sess .vcard.sm .vm span{font-size:16px;}
+  .sess .vcard{flex:1;min-width:0;}
+  .sess .arrow{flex:none;width:40px;display:flex;justify-content:center;color:rgba(242,241,236,0.55);}
+  .sess .next .thumb{display:flex;align-items:center;justify-content:center;background:#000;}
+  .sess .next .thumb div{font-size:22px;font-weight:600;text-align:center;line-height:1.3;padding:0 20px;}
+  .who{display:flex;flex-direction:column;align-items:center;text-align:center;width:250px;}
+  .who img{width:150px;height:150px;border-radius:50%;display:block;box-shadow:0 30px 60px -20px rgba(0,0,0,0.9);}
+  .who .n{font-size:26px;font-weight:600;margin-top:24px;line-height:1.15;}
+  .who .s{font-size:17px;color:rgba(242,241,236,0.5);margin-top:8px;}
+
+  /* ===== breeze (Daniel, 22 Nov 2026): the same cards, glass and pills, lighter and breezier.
+     Cool near-black with one soft pool of violet light, a finer and fainter dot grid, finer grain, lighter type,
+     softer coral and periwinkle accents. Turn on with V.build(..., theme="breeze") or CG_THEME=breeze. ===== */
+  .card.breeze{color:#F4F3F8;background:
+      radial-gradient(rgba(220,224,255,0.055) 1.1px,transparent 1.3px) 0 0/30px 30px,
+      radial-gradient(55% 60% at 50% 105%,rgba(112,88,255,0.20),transparent 70%),
+      radial-gradient(45% 50% at 12% -5%,rgba(150,172,255,0.08),transparent 70%),
+      linear-gradient(180deg,#0B0C14,#08080E) !important;}
+  .card.breeze .grain{opacity:0.10;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");}
+  .card.breeze [style*="font-weight:600"]{font-weight:400 !important;}
+  .card.breeze [style*="font-weight:500"]{font-weight:400 !important;}
+  .card.breeze .vcard .vt{font-weight:500;} .card.breeze .vcard .vm span{font-weight:400;color:rgba(244,243,248,0.62);}
+  .card.breeze .vcard .note{font-weight:400;color:rgba(244,243,248,0.6);}
+  .card.breeze .dim{color:rgba(244,243,248,0.40);}
+  .card.breeze .red{color:#FF7A6E;}
+  .card.breeze .lg{background:linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+      box-shadow:inset 0 1px 1px rgba(255,255,255,0.6),inset 0 -10px 24px rgba(255,255,255,0.06),inset 0 0 0 1px rgba(255,255,255,0.20),0 40px 90px -40px rgba(120,96,255,0.45);}
+  .card.breeze .gl-red,.card.breeze .op.hot b{background:linear-gradient(160deg,#FF9A8E 0%,#FF6F6A 50%,#EE5468 100%) !important;}
+  .card.breeze .op.warm b{background:linear-gradient(160deg,#FFC2B2 0%,#FF9F95 50%,#F7858A 100%) !important;}
+  .card.breeze .gl-blue,.card.breeze .op.cool b{background:linear-gradient(170deg,#B3C3FF 0%,#8FA6FF 50%,#7487F2 100%) !important;}
+  .card.breeze .gl-ink{background:linear-gradient(170deg,#FFFFFF 0%,#ECEBF5 60%,#D9D8E8 100%) !important;}
+  .card.breeze .op b{font-weight:500;}
+  .card.breeze svg text{font-weight:400;}
+  .card.breeze #glr stop:nth-child(1){stop-color:#FF9A8E;} .card.breeze #glr stop:nth-child(2){stop-color:#FF6F6A;} .card.breeze #glr stop:nth-child(3){stop-color:#EE5468;}
+  .card.breeze #glb stop:nth-child(1){stop-color:#B3C3FF;} .card.breeze #glb stop:nth-child(2){stop-color:#8FA6FF;} .card.breeze #glb stop:nth-child(3){stop-color:#7487F2;}
+  .card.breeze svg circle[fill^="rgba(242,241,236"]{fill:rgba(200,206,255,0.38);}
+  .card.breeze svg line[stroke^="rgba(242,241,236,0.1"]{stroke:rgba(220,224,255,0.07);}
+  .card.breeze .body{transform:scale(.9);}                       /* more air around everything */
+  .card.breeze [style*="opacity:0.18"]{opacity:.09 !important;filter:saturate(.5);}   /* dim grid tiles recede */
+  .card.breeze .vcard .note{font-size:24px !important;}
+  .card.breeze svg rect[fill^="rgba(242,241,236"]{fill:rgba(190,200,255,0.20);}
+  .card.breeze [style*="background:rgba(242,241,236,0.20)"]{background:linear-gradient(180deg,rgba(200,208,255,0.10),rgba(200,208,255,0.04)) !important;
+      box-shadow:inset 0 0 0 1px rgba(220,226,255,0.16),inset 0 1px 0 rgba(255,255,255,0.18);}
+
+  /* ===== keynote (Daniel, 22 Nov 2026): the same cards, glass, pills and layouts as an Apple keynote slide.
+     Near-white silver-lavender page, SF type, the original lensing .lg glass re-dressed for light, dark ink, soft cool shadows.
+     Turn on with V.build(..., theme="keynote") or CG_THEME=keynote. ===== */
+  .card.keynote{color:#1D1D1F;font-family:system-ui,-apple-system,'SF Pro Display','Helvetica Neue',sans-serif !important;background:
+      radial-gradient(rgba(0,0,0,0.055) 1.2px,transparent 1.5px) 0 0/28px 28px,
+      radial-gradient(60% 65% at 50% 45%,#FFFFFF 0%,rgba(255,255,255,0) 75%),
+      linear-gradient(180deg,#F5F5F7 0%,#EDEDF0 100%) !important;}
+  .card.keynote *,.card.keynote svg{font-family:system-ui,-apple-system,'SF Pro Display','Helvetica Neue',sans-serif !important;}
+  .card.keynote .grain{display:none;}
+  .card.keynote .body{transform:scale(.9);}
+  .card.keynote [style*="font-weight:600"]{font-weight:500 !important;letter-spacing:-0.015em;}
+  .card.keynote [style*="color:#F2F1EC"]{color:#1D1D1F !important;}
+  .card.keynote [style*="color:rgba(242,241,236"]{color:rgba(21,23,31,0.50) !important;}
+  .card.keynote .dim{color:rgba(21,23,31,0.42) !important;} .card.keynote .red{color:#E6303D;}
+  .card.keynote svg text[fill="#F2F1EC"]{fill:#15171F;} .card.keynote svg text[fill^="rgba(242,241,236"]{fill:rgba(21,23,31,0.48);}
+  .card.keynote svg line[stroke^="rgba(242,241,236"]{stroke:rgba(0,0,0,0.10);}
+  .card.keynote svg line[stroke="#F2F1EC"]{stroke:#15171F;}
+  .card.keynote svg path[stroke="#F2F1EC"]{stroke:#1D1D1F;} .card.keynote svg path[fill^="rgba(242,241,236"]{fill:rgba(0,0,0,0.045);}
+  .card.keynote svg circle[fill^="rgba(242,241,236"]{fill:#C4C5CB;}
+  .card.keynote svg rect[fill^="rgba(242,241,236"]{fill:rgba(0,0,0,0.09);}
+  .card.keynote [style*="background:rgba(242,241,236,0.18)"]{background:rgba(0,0,0,0.10) !important;}   /* timeline segments (3 Dec 2026) */
+  .card.keynote [style*="background:rgba(242,241,236,0.20)"]{background:linear-gradient(180deg,rgba(255,255,255,0.75),rgba(255,255,255,0.35)) !important;
+      box-shadow:inset 0 0 0 1px rgba(255,255,255,0.9),0 18px 36px -20px rgba(0,0,0,0.18);}
+  .card.keynote .lg{background:linear-gradient(180deg,rgba(255,255,255,0.55),rgba(255,255,255,0.20)) !important;
+      box-shadow:inset 0 1.5px 1px rgba(255,255,255,0.98),inset 0 -14px 30px rgba(255,255,255,0.40),inset 0 0 0 1px rgba(255,255,255,0.75),
+                 0 40px 70px -34px rgba(0,0,0,0.22),0 10px 24px -14px rgba(0,0,0,0.12) !important;}
+  .card.keynote .vcard .vt{color:#15171F;font-weight:600 !important;}
+  .card.keynote .vcard .vm span{color:#6B7088 !important;}
+  .card.keynote .vcard .note{color:#6B7088 !important;}
+  .card.keynote .op span{color:#15171F;}
+  .card.keynote .gl-ink{background:linear-gradient(170deg,#3A3E52 0%,#22252F 55%,#15171F 100%) !important;color:#fff;}
+  .card.keynote [style*="opacity:0.18"]{opacity:.32 !important;filter:grayscale(.85) contrast(.9);}
+  .card.keynote .gl-ink,.card.keynote .gl-ink *{color:#FFFFFF !important;}
+  .card.keynote [style*="box-shadow:0 0 0 3px #1c1a18"]{box-shadow:0 0 0 3px #F3F3F5 !important;opacity:1 !important;}   /* facepile: no dark rings */
+  .card.keynote .brandfoot{position:absolute;left:0;right:0;bottom:34px;display:flex;align-items:center;justify-content:center;gap:12px;z-index:5;}
+  .card.keynote .brandfoot span{font-size:24px;font-weight:600;letter-spacing:-0.01em;color:#1D1D1F;}
+  /* dimmed cards fade their contents, never their outlier pill (Daniel, 23 Nov 2026: the pills never change) */
+  .card.keynote .lg.vcard.off{opacity:1 !important;} .card.keynote .lg.vcard.off .thumb > img,.card.keynote .lg.vcard.off .thumb .dur,.card.keynote .lg.vcard.off .meta{opacity:.5;}
+
+</style>
+</head>
+<body>
+<div class="ws"><div class="stack">
+
+<!-- 01 RANKED BARS -->
+<div class="slot"><div class="cap"><b>01 Ranked bars</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/0jk1zGhHb-g/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="width:1300px;"><div class="lg" style="display:flex;align-items:center;gap:44px;padding:26px 40px;margin:0 -40px 8px;"><div style="width:400px;flex:none;"><div style="font-size:32px;font-weight:600;">Gadzhi core fans</div><div style="display:flex;gap:6px;margin-top:10px;"><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/0jk1zGhHb-g/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/pPpb4t2eV2M/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/NqPHDrQwiro/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div><div class="bar" style="flex:1;"><i style="width:100%;"></i></div><div style="width:110px;text-align:right;font-size:36px;font-weight:600;">40%</div></div><div class="row"><div style="width:400px;flex:none;"><div style="font-size:32px;font-weight:600;">Hustle orbit</div><div style="display:flex;gap:6px;margin-top:10px;"><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/EonibwnAEME/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/HHARrAUO31w/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/OWorFLIbRoo/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div><div class="bar dim" style="flex:1;"><i style="width:62.5%;"></i></div><div class="dim" style="width:110px;text-align:right;font-size:36px;font-weight:600;">25%</div></div><div class="row"><div style="width:400px;flex:none;"><div style="font-size:32px;font-weight:600;">Wealth-flex voyeurs</div><div style="display:flex;gap:6px;margin-top:10px;"><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/qYs3Hf99BPQ/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/0tLHVyd7WtM/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/DEA2sCE2CJs/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div><div class="bar red" style="flex:1;"><i style="width:50%;"></i></div><div class="red" style="width:110px;text-align:right;font-size:36px;font-weight:600;">20%</div></div><div class="row last"><div style="width:400px;flex:none;"><div style="font-size:32px;font-weight:600;">Cold scatter</div><div style="display:flex;gap:6px;margin-top:10px;"><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/kTp4D5tOqX0/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:72px;height:40px;border-radius:4px;overflow:hidden;"><img src="https://i.ytimg.com/vi/a3afI692X1Q/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div></div><div class="bar red" style="flex:1;"><i style="width:37.5%;"></i></div><div class="red" style="width:110px;text-align:right;font-size:36px;font-weight:600;">15%</div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 02 STEP FLOW -->
+<div class="slot"><div class="cap"><b>02 Step flow</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="width:1160px;"><div class="row" style="align-items:baseline;padding:30px 0;"><span class="dim" style="width:44px;font-size:20px;font-weight:500;">1</span><span style="font-size:38px;font-weight:500;color:rgba(242,241,236,0.75);">A viewer from the wrong cluster clicks</span></div><div class="row" style="align-items:baseline;padding:30px 0;"><span class="dim" style="width:44px;font-size:20px;font-weight:500;">2</span><span style="font-size:38px;font-weight:500;color:rgba(242,241,236,0.75);">It isn't what they expected, so they leave in seconds</span></div><div class="row" style="align-items:baseline;padding:30px 0;"><span class="dim" style="width:44px;font-size:20px;font-weight:500;">3</span><span style="font-size:38px;font-weight:500;color:rgba(242,241,236,0.75);">YouTube logs that as low satisfaction</span></div><div class="lg" style="display:flex;align-items:baseline;gap:44px;padding:32px 40px;margin:12px -40px 0;"><span style="width:44px;font-size:20px;font-weight:500;">4</span><span style="font-size:42px;font-weight:600;">It stops looking for a better audience</span></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 03 CHART COMPARISON -->
+<div class="slot"><div class="cap"><b>03 Chart comparison</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:60px;align-items:stretch;padding-top:40px;">
+      <div style="flex:1;display:flex;flex-direction:column;"><div class="h red">Scattered</div><svg viewBox="0 0 600 340" preserveAspectRatio="none" style="flex:1;width:100%;"><g stroke="rgba(242,241,236,0.08)"><line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="170" x2="600" y2="170"/><line x1="0" y1="255" x2="600" y2="255"/></g><line x1="0" y1="330" x2="600" y2="330" stroke="rgba(242,241,236,0.3)"/><polyline points="10,205 100,118 190,238 275,82 360,265 445,128 520,172 590,150" fill="none" stroke="#F0463C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+      <div class="vrule"></div>
+      <div style="flex:1;display:flex;flex-direction:column;"><div class="h">Locked</div><svg viewBox="0 0 600 340" preserveAspectRatio="none" style="flex:1;width:100%;"><g stroke="rgba(242,241,236,0.08)"><line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="170" x2="600" y2="170"/><line x1="0" y1="255" x2="600" y2="255"/></g><line x1="0" y1="330" x2="600" y2="330" stroke="rgba(242,241,236,0.3)"/><polyline points="10,153 100,149 190,152 275,147 360,151 445,148 590,150" fill="none" stroke="#F2F1EC" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    </div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 04 ONE TOPIC, MANY ROOMS -->
+<div class="slot"><div class="cap"><b>04 One topic, many rooms</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/tGrMjRqQGVY/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="display:flex;gap:10px;justify-content:center;"><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/kWkO8crwr6I/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/qLMYOhaKcZs/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/z63s15c2-qQ/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/tGrMjRqQGVY/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/0jk1zGhHb-g/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/wZeOwqmSw84/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div><div style="width:186px;height:105px;border-radius:8px;overflow:hidden;flex:none;opacity:0.75;"><img src="https://i.ytimg.com/vi/9Qh4bHqQlnQ/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div><div class="lg" style="margin-top:34px;padding:18px 40px;border-radius:999px;font-size:32px;font-weight:600;">The "YouTube strategy" niche</div><div style="width:1px;height:60px;background:rgba(242,241,236,0.25);margin:30px 0 24px;"></div><div style="display:flex;width:1380px;border-top:1px solid rgba(242,241,236,0.14);"><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Beginners</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Experienced creators</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Not started yet</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Business owners</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Gaming channels</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;border-right:1px solid rgba(242,241,236,0.14);">Educators</div><div style="flex:1;padding:22px 16px;font-size:22px;font-weight:500;text-align:center;">Fortune 500 CEOs</div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 05 THUMBNAIL MAP -->
+<div class="slot"><div class="cap"><b>05 Thumbnail map</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/qYs3Hf99BPQ/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:44px;"><div style="width:600px;flex:none;"><div class="lg vcard "><div class="thumb" style="height:324px;"><img src="https://i.ytimg.com/vi/qYs3Hf99BPQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/qYs3Hf99BPQ/hqdefault.jpg'"><div class="dur">25:43</div></div><div class="meta"><div class="vt">POV: You're Building a $1 Billion Company</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span>Dan Martell &middot; 124K views</span></div><div class="note">Founder strategy</div></div></div></div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;"><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/6WgD2Drr1Pc/hqdefault.jpg"></div><div class="meta"><div class="vt">We Told Strangers Exactly How to Make Money With AI</div><div class="vm"><img src="https://yt3.ggpht.com/wdHMc_JXMxGom68i5GL_7DMvNdzy0rNLQ-aYUsHQJ3pi3dvHYai4XzN6hbjtRnXkpeCyBnEOkQ=s88-c-k-c0x00ffffff-no-rj"><span>Davie Fogarty &middot; 43K views</span></div><div class="note red">Make-money intent</div></div></div><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/0tLHVyd7WtM/hqdefault.jpg"></div><div class="meta"><div class="vt">How to Get Ahead of 99% of People (with AI)</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span>Dan Martell &middot; 1.9M views</span></div><div class="note red">Side-hustle crowd</div></div></div><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/bkM-lYgAxh0/hqdefault.jpg"></div><div class="meta"><div class="vt">These 6 ChatGPT Hacks Will Make You So Much Money</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span>Dan Martell &middot; 617K views</span></div><div class="note red">Make-money intent</div></div></div><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/Mxy6MVbpNhg/hqdefault.jpg"></div><div class="meta"><div class="vt">These ChatGPT Hacks Will Make You SO Productive</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span>Dan Martell &middot; 1.6M views</span></div><div class="note red">Productivity seekers</div></div></div><div class="lg vcard sm"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/abGXsagW0jo/hqdefault.jpg"></div><div class="meta"><div class="vt">How To Actually Get Ahead With AI</div><div class="vm"><img src="https://yt3.ggpht.com/xvSTwSRZSV2K2NmaqK_pb4sT2WGMLlJMbh0CKBNGY6vn6YittjycB9VWTaUR2QBVVW9GtWx-N1o=s88-c-k-c0x00ffffff-no-rj"><span>First Things THRST &middot; 69K views</span></div></div></div><div class="lg vcard sm"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/0Tch0N5nsRU/hqdefault.jpg"></div><div class="meta"><div class="vt">You're not behind (yet): How to learn AI in 18 minutes</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span>Dan Martell &middot; 2.4M views</span></div></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 06 CHECKLIST -->
+<div class="slot"><div class="cap"><b>06 Checklist</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="width:900px;text-align:center;"><div style="font-size:110px;font-weight:600;line-height:1;padding:30px 0;border-top:1px solid rgba(242,241,236,0.14);">Topic</div><div style="font-size:110px;font-weight:600;line-height:1;padding:30px 0;border-top:1px solid rgba(242,241,236,0.14);">Structure</div><div style="font-size:110px;font-weight:600;line-height:1;padding:30px 0;border-top:1px solid rgba(242,241,236,0.14);border-bottom:1px solid rgba(242,241,236,0.14);">Emotion</div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 07 BIG STAT -->
+<div class="slot"><div class="cap"><b>07 Big stat</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="font-size:340px;font-weight:500;line-height:0.85;letter-spacing:-0.04em;">60%</div><div style="width:60px;height:1px;background:rgba(242,241,236,0.3);margin:44px 0 34px;"></div><div style="font-size:34px;font-weight:500;color:rgba(242,241,236,0.75);">of impressions came from a single audience cluster</div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 08 TWO-COLUMN COMPARISON -->
+<div class="slot"><div class="cap"><b>08 Two-column comparison</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:80px;align-items:center;">
+      <div style="flex:1;"><div class="h red" style="padding-bottom:18px;border-bottom:1px solid rgba(242,241,236,0.14);margin-bottom:36px;">Everyone</div><div class="dim" style="font-size:42px;font-weight:500;line-height:1.2;">CTR swings every upload, the algorithm keeps re-testing pockets, and reach never compounds.</div></div>
+      <div style="width:1px;height:380px;background:rgba(242,241,236,0.14);"></div>
+      <div style="flex:1;"><div class="h" style="padding-bottom:18px;border-bottom:1px solid rgba(242,241,236,0.14);margin-bottom:36px;">One person</div><div style="font-size:42px;font-weight:500;line-height:1.2;">CTR holds steady, the algorithm locks the audience, and every video builds on the last.</div></div>
+    </div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 09 SINGLE VIDEO CARD -->
+<div class="slot"><div class="cap"><b>09 Single video card</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/0Tch0N5nsRU/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div style="width:1000px;position:relative;"><div class="lg vcard "><div class="thumb" style="height:549px;"><img src="https://i.ytimg.com/vi/0Tch0N5nsRU/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0Tch0N5nsRU/hqdefault.jpg'"><div class="dur">17:49</div></div><div class="meta"><div class="vt" style="font-size:28px;">You're not behind (yet): How to learn AI in 18 minutes</div><div class="vm"><img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s88-c-k-c0x00ffffff-no-rj"><span style="font-size:18px;">Dan Martell &middot; 2.4M views &middot; 4 months ago</span></div></div></div><svg class="cursor" viewBox="0 0 80 92" style="right:-50px;top:150px;width:130px;"><path d="M12 6 L12 72 L28 57 L38 82 L50 77 L40 53 L62 53 Z" fill="#fff" stroke="#0f0f0f" stroke-width="5" stroke-linejoin="round"/></svg></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 10 CHANNEL PAGE -->
+<div class="slot"><div class="cap"><b>10 Channel page</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/wZeOwqmSw84/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad" style="padding:60px 110px;">
+    <div class="lg" style="flex:1;padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:22px;">
+      <div style="display:flex;align-items:center;gap:8px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,0.08);"><span style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.22);"></span><span style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.22);"></span><span style="width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.22);"></span><span class="dim" style="margin-left:16px;font-size:14px;">youtube.com/@danmartell</span></div>
+      <div style="padding:36px 52px 0;position:relative;flex:1;">
+        <div style="display:flex;align-items:center;gap:24px;">
+          <img src="https://yt3.ggpht.com/0EEjg1FatDs8_2tFmzmGEP6dRlQygfqN6uCV17iwl-AymS0OSdWrtDeKq8ZIMZeTWRJO_cTT=s176-c-k-c0x00ffffff-no-rj" style="width:84px;height:84px;border-radius:50%;flex:none;display:block;">
+          <div style="flex:1;"><div style="display:flex;align-items:center;gap:10px;"><div style="font-size:38px;font-weight:700;line-height:1;">Dan Martell</div><span style="display:flex;color:rgba(242,241,236,0.5);"><i data-lucide="badge-check"></i></span></div><div class="dim" style="font-size:18px;margin-top:9px;">@danmartell &middot; 2.9M subscribers &middot; 3.5K videos</div></div>
+          <div style="background:#F2F1EC;color:#0f0f11;font-size:18px;font-weight:600;padding:12px 26px;border-radius:999px;">Subscribe</div>
+        </div>
+        <div style="display:flex;gap:34px;margin-top:30px;border-bottom:1px solid rgba(255,255,255,0.1);"><div style="font-size:19px;font-weight:600;padding-bottom:13px;border-bottom:2px solid #F2F1EC;">Latest</div><div class="dim" style="font-size:19px;font-weight:500;padding-bottom:13px;">Popular</div><div class="dim" style="font-size:19px;font-weight:500;padding-bottom:13px;">Oldest</div></div>
+        <div style="display:flex;flex-direction:column;gap:20px;margin-top:26px;">
+          <div style="display:flex;gap:24px;"><div style="width:240px;height:135px;flex:none;border-radius:8px;overflow:hidden;position:relative;"><img style="width:100%;height:100%;object-fit:cover;display:block;" src="https://i.ytimg.com/vi/wZeOwqmSw84/hqdefault.jpg"><div class="dur">15:13</div></div><div style="padding-top:4px;"><div style="font-size:23px;font-weight:600;line-height:1.3;">Learn 97% of Claude in Under 16 Minutes</div><div class="dim" style="font-size:16px;margin-top:8px;">2M views &middot; 2 months ago</div></div></div>
+          <div style="display:flex;gap:24px;"><div style="width:240px;height:135px;flex:none;border-radius:8px;overflow:hidden;position:relative;"><img style="width:100%;height:100%;object-fit:cover;display:block;" src="https://i.ytimg.com/vi/qYs3Hf99BPQ/hqdefault.jpg"><div class="dur">25:43</div></div><div style="padding-top:4px;"><div style="font-size:23px;font-weight:600;line-height:1.3;">POV: You're Building a $1 Billion Company</div><div class="dim" style="font-size:16px;margin-top:8px;">124K views &middot; 3 months ago</div></div></div>
+          <div style="display:flex;gap:24px;"><div style="width:240px;height:135px;flex:none;border-radius:8px;overflow:hidden;position:relative;"><img style="width:100%;height:100%;object-fit:cover;display:block;" src="https://i.ytimg.com/vi/0Tch0N5nsRU/hqdefault.jpg"><div class="dur">17:49</div></div><div style="padding-top:4px;"><div style="font-size:23px;font-weight:600;line-height:1.3;">You're not behind (yet): How to learn AI in 18 minutes</div><div class="dim" style="font-size:16px;margin-top:8px;">2.4M views &middot; 4 months ago</div></div></div>
+        </div>
+        <svg class="cursor" viewBox="0 0 80 92" style="left:240px;top:376px;width:92px;"><path d="M12 6 L12 72 L28 57 L38 82 L50 77 L40 53 L62 53 Z" fill="#fff" stroke="#0f0f0f" stroke-width="5" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+
+<!-- 11 VIDEO COMPARISON -->
+<div class="slot"><div class="cap"><b>11 Video comparison</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/tGrMjRqQGVY/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:56px;align-items:flex-start;padding-top:30px;"><div style="flex:1;"><div class="h red">Bare</div><div class="lg vcard off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/9Qh4bHqQlnQ/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/9Qh4bHqQlnQ/hqdefault.jpg'"></div><div class="meta"><div class="vt">How to Think So Clearly People Assume You're A Genius</div><div class="vm"><img src="https://yt3.ggpht.com/tw9EX9JBePgRa2kUI9UfydwlOQm5MFbifKHnrECsZYBlb-TTsc3ijHrwna1GP9odyjvqHPanGQ=s88-c-k-c0x00ffffff-no-rj"><span>Justin Sung &middot; 516K views</span></div></div></div></div><div style="flex:1;"><div class="h">Named</div><div class="lg vcard "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/tGrMjRqQGVY/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/tGrMjRqQGVY/hqdefault.jpg'"></div><div class="meta"><div class="vt">The top 1% Think on Paper. Here's How To Do It.</div><div class="vm"><img src="https://yt3.ggpht.com/tw9EX9JBePgRa2kUI9UfydwlOQm5MFbifKHnrECsZYBlb-TTsc3ijHrwna1GP9odyjvqHPanGQ=s88-c-k-c0x00ffffff-no-rj"><span>Justin Sung &middot; 866K views</span></div></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 12 HERO POSTER -->
+<div class="slot"><div class="cap"><b>12 Hero poster</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div class="lg vcard" style="width:960px;"><div class="thumb" style="height:526px;"><img src="https://i.ytimg.com/vi/0e3GPea1Tyg/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg'"></div><div class="meta" style="display:flex;align-items:center;justify-content:space-between;gap:30px;"><div><div class="vt" style="font-size:26px;">$456,000 Squid Game In Real Life!</div><div class="vm"><img src="https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s88-c-k-c0x00ffffff-no-rj"><span style="font-size:17px;">MrBeast &middot; 944M views</span></div></div><div style="display:flex;align-items:baseline;gap:12px;flex:none;"><span style="font-size:64px;font-weight:600;line-height:1;letter-spacing:-0.03em;">944M</span><span style="font-size:22px;font-weight:500;color:rgba(242,241,236,0.6);">views</span></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 13 EXTREME NUMBER -->
+<div class="slot"><div class="cap"><b>13 Extreme number</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/1kthmhMf-mw/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:120px;"><div style="width:600px;flex:none;display:flex;flex-direction:column;gap:20px;"><div class="lg vcard" style="display:flex;align-items:center;gap:22px;padding:12px;"><div class="thumb" style="width:240px;height:135px;flex:none;"><img src="https://i.ytimg.com/vi/Tv3h02SZjGg/hqdefault.jpg"></div><div class="meta" style="padding:0 8px 0 0;"><div class="dim" style="font-size:48px;font-weight:600;line-height:1;">21K <span style="font-size:22px;font-weight:500;">views</span></div><div class="vm" style="margin-top:12px;"><img src="https://yt3.ggpht.com/XDdSMw8mZfmuiz3yxVK_AfArn-rxaU7t2xduHpiQckQeQ-5Jc_Vqq7WnKzcuCY4wvoyBCJhW=s88-c-k-c0x00ffffff-no-rj"><span>The Simple Trader</span></div></div></div><div class="lg vcard" style="display:flex;align-items:center;gap:22px;padding:12px;"><div class="thumb" style="width:240px;height:135px;flex:none;"><img src="https://i.ytimg.com/vi/1kthmhMf-mw/hqdefault.jpg"></div><div class="meta" style="padding:0 8px 0 0;"><div class="" style="font-size:48px;font-weight:600;line-height:1;">109K <span style="font-size:22px;font-weight:500;">views</span></div><div class="vm" style="margin-top:12px;"><img src="https://yt3.ggpht.com/ytc/AIdro_neRIOcjn3ZaOhvQ3pw9ENmLEpKJJ24xf6ngK6v-M6KMQ=s88-c-k-c0x00ffffff-no-rj"><span>Cameron Fous</span></div></div></div></div><div style="font-size:400px;font-weight:500;line-height:0.8;letter-spacing:-0.05em;">5&times;</div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 14 DATA PANEL -->
+<div class="slot"><div class="cap"><b>14 Data panel</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:60px;align-items:center;"><div style="width:560px;flex:none;display:flex;flex-direction:column;justify-content:center;gap:36px;"><div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;"><span class="" style="font-size:26px;font-weight:600;">Creator strategy</span><span class="" style="font-size:24px;font-weight:600;">50%</span></div><div class="bar "><i style="width:50%;"></i></div></div><div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;"><span class="dim" style="font-size:26px;font-weight:600;">Algorithm meta</span><span class="dim" style="font-size:24px;font-weight:600;">25%</span></div><div class="bar dim"><i style="width:25%;"></i></div></div><div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;"><span class="red" style="font-size:26px;font-weight:600;">Viral stunt scatter</span><span class="red" style="font-size:24px;font-weight:600;">15%</span></div><div class="bar red"><i style="width:15%;"></i></div></div><div><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;"><span class="red" style="font-size:26px;font-weight:600;">Cold start noise</span><span class="red" style="font-size:24px;font-weight:600;">10%</span></div><div class="bar red"><i style="width:10%;"></i></div></div></div><div class="vrule" style="height:460px;align-self:center;"></div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center;align-self:center;"><div class="lg vcard sm "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/tGrMjRqQGVY/hqdefault.jpg"></div><div class="meta"><div class="vt">The top 1% Think on Paper</div><div class="vm"><img src="https://yt3.ggpht.com/tw9EX9JBePgRa2kUI9UfydwlOQm5MFbifKHnrECsZYBlb-TTsc3ijHrwna1GP9odyjvqHPanGQ=s88-c-k-c0x00ffffff-no-rj"><span>Justin Sung &middot; 866K views</span></div></div></div><div class="lg vcard sm "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/wUHLM8FQgJ0/hqdefault.jpg"></div><div class="meta"><div class="vt">The book that fixed my attention span</div><div class="vm"><img src="https://yt3.ggpht.com/peoIssp5dHlBspc_PXDRxfzDPsltQhXlLaSCkHHKvHV6yYntu_JCn7kl5qgnSZCmZ_2rbqCp=s88-c-k-c0x00ffffff-no-rj"><span>trevor warenfelt &middot; 554K views</span></div></div></div><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/0e3GPea1Tyg/hqdefault.jpg"></div><div class="meta"><div class="vt">$456,000 Squid Game In Real Life!</div><div class="vm"><img src="https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s88-c-k-c0x00ffffff-no-rj"><span>MrBeast &middot; 944M views</span></div></div></div><div class="lg vcard sm off"><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/kTp4D5tOqX0/hqdefault.jpg"></div><div class="meta"><div class="vt">MrBeast's 100 Days video is Horrible</div><div class="vm"><img src="https://yt3.ggpht.com/gwGD5ULtDEZZTAvneq42qwF-bnF4eCsH2yGaYff6OeWzm4Mczdu0GsoKXVSFKBX2h28DuWRJ9OE=s88-c-k-c0x00ffffff-no-rj"><span>Not Blockade &middot; 485K views</span></div></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 15 SPECIMEN GALLERY -->
+<div class="slot"><div class="cap"><b>15 Specimen gallery</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/DEA2sCE2CJs/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:36px;align-items:center;"><div style="flex:1;"><div class="lg vcard "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/Rv-e5doUc0E/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/Rv-e5doUc0E/hqdefault.jpg'"></div><div class="meta"><div class="vt">The portfolio that got him into Harvard and MIT</div><div class="vm"><img src="https://yt3.ggpht.com/IErDZ2_wuEd2rYkL3yTITqKikm6cy8oa6Wf4au3oTDzSXB8OT8f07ZtSIRg-9OrZeC4GJ3RSRg=s88-c-k-c0x00ffffff-no-rj"><span>david lafond &middot; 75K views</span></div></div></div></div><div style="flex:1;"><div class="lg vcard "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/DEA2sCE2CJs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/DEA2sCE2CJs/hqdefault.jpg'"></div><div class="meta"><div class="vt">A stock analysis that costs $100,000</div><div class="vm"><img src="https://yt3.ggpht.com/7EwTA91CWq78jMt7EdXMA6qc9QwERg6hiAh9EW96Xz5D2Hj67Gj6WvjrXTevva9xgfce6GH5=s88-c-k-c0x00ffffff-no-rj"><span>Benjamin &middot; 793K views</span></div></div></div></div><div style="flex:1;"><div class="lg vcard "><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/b1U8HYgrtF4/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/b1U8HYgrtF4/hqdefault.jpg'"></div><div class="meta"><div class="vt">Six months spent trying to disprove Christianity</div><div class="vm"><img src="https://yt3.ggpht.com/TPbNYc3ptk8iPGTNCDWCJBijxYOM4XRgp9JDVCJEvWsXyaGXVmIiCnX6gLewU8egEr75ORw9lg=s88-c-k-c0x00ffffff-no-rj"><span>Esch&bull;a&bull;ton &middot; 375K views</span></div></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 16 SESSION CHAIN -->
+<div class="slot"><div class="cap"><b>16 Session chain</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb" style="background-image:url(https://i.ytimg.com/vi/UclrVWafRAI/hqdefault.jpg);"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body"><div class="ctx">Sunday evening <span>&middot; living room TV, two hours free</span></div><div class="sess"><div class="lg vcard sm" style=""><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/UclrVWafRAI/hqdefault.jpg"><div class="dur">1:27:38</div></div><div class="meta"><div class="vt">The AI Safety Expert: These Are The Only 5 Jobs That Will Remain In 2030!</div><div class="vm"><img src="https://yt3.ggpht.com/JHCZDz37bsTmwoE1o4LEodF5vhsHfk29kCEauDTFr27-7hHXsHHvvWGzcG77v32ERrkpfInkGQ=s88-c-k-c0x00ffffff-no-rj"><span>The Diary Of A CEO &middot; 22.2M views</span></div></div></div><div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="lg vcard sm" style=""><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/OTrTqs9FLq0/hqdefault.jpg"><div class="dur">1:59:07</div></div><div class="meta"><div class="vt">The Muscle Building Expert: They're Lying To You About Workout Hours!</div><div class="vm"><img src="https://yt3.ggpht.com/JHCZDz37bsTmwoE1o4LEodF5vhsHfk29kCEauDTFr27-7hHXsHHvvWGzcG77v32ERrkpfInkGQ=s88-c-k-c0x00ffffff-no-rj"><span>The Diary Of A CEO &middot; 7.2M views</span></div></div></div><div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="lg vcard sm" style=""><div class="thumb" style="aspect-ratio:16/9;"><img src="https://i.ytimg.com/vi/5cKDs7bIGPE/hqdefault.jpg"><div class="dur">1:47:45</div></div><div class="meta"><div class="vt">Vice President JD Vance: They Tricked Me About Trump, I Was Wrong!</div><div class="vm"><img src="https://yt3.ggpht.com/JHCZDz37bsTmwoE1o4LEodF5vhsHfk29kCEauDTFr27-7hHXsHHvvWGzcG77v32ERrkpfInkGQ=s88-c-k-c0x00ffffff-no-rj"><span>The Diary Of A CEO &middot; 3.4M views</span></div></div></div><div class="arrow"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="lg vcard sm next"><div class="thumb" style="aspect-ratio:16/9;"><div>Your video</div></div><div class="meta"><div class="vt">The plausible next click</div><div class="vm"><span>Familiar enough to belong here</span></div></div></div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 17 PEOPLE ROW -->
+<div class="slot"><div class="cap"><b>17 People row</b><span>1600 × 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:30px;"><div class="who"><img src="https://yt3.ggpht.com/JHCZDz37bsTmwoE1o4LEodF5vhsHfk29kCEauDTFr27-7hHXsHHvvWGzcG77v32ERrkpfInkGQ=s176-c-k-c0x00ffffff-no-rj"><div class="n">The Diary Of A CEO</div><div class="s">19.6M subscribers</div></div><div class="who"><img src="https://yt3.ggpht.com/4To_zqG1x2hAszdNGNtYaNGxDOPoPA77fDlQTnLZ7ehDBCH0piv5XetKK_DAe7Uk3PY8odSCI98=s176-c-k-c0x00ffffff-no-rj"><div class="n">Acquisition.com</div><div class="s">4.5M subscribers</div></div><div class="who"><img src="https://yt3.ggpht.com/ZJXeYEqiW-S6m2aq4Od06PhnzX-mub-BhhFADsAirgfljCE3rrPm46_FRZCc0IaGgEu78z9KUlU=s176-c-k-c0x00ffffff-no-rj"><div class="n">BBC</div><div class="s">15.6M subscribers</div></div><div class="who"><img src="https://yt3.ggpht.com/ytc/AIdro_k94J7kkxpmlJe3c2iDFJpHk8SAADPpf49cN7XjomXSzEE=s176-c-k-c0x00ffffff-no-rj"><div class="n">Red Bull</div><div class="s">29.6M subscribers</div></div><div class="who"><img src="https://yt3.ggpht.com/nxYrc_1_2f77DoBadyxMTmv7ZpRZapHR5jbuYe7PlPd5cIRJxtNNEYyOC0ZsxaDyJJzXrnJiuDE=s176-c-k-c0x00ffffff-no-rj"><div class="n">MrBeast</div><div class="s">517M subscribers</div></div></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+
+<!-- 18 OUTLIER PILL -->
+<div class="slot"><div class="cap"><b>18 Outlier pill</b><span>1600 &times; 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="flex-direction:row;gap:120px;"><span class="op hot" style="font-size:120px;"><b>42.1x</b><span>outlier</span></span><span class="op cool" style="font-size:120px;"><b>2.4x</b><span>outlier</span></span></div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+
+<!-- 19 TRANSCRIPT HOOK (built by vizkit.transcript_rows; examples/05 and 06). Red = the pain, ink = the proof, blue = the promise. -->
+<div class="slot"><div class="cap"><b>19 Transcript hook</b><span>1600 &times; 900</span></div>
+<div class="card"><div class="amb soft"></div><div class="grain"></div>
+  <div class="pad">
+    <div class="body" style="align-items:flex-start;padding-left:120px;gap:34px;font-size:30px;line-height:1.75;font-weight:500;">
+      <div style="display:flex;gap:28px;align-items:baseline;"><div style="width:96px;font-size:23px;color:rgba(242,241,236,0.42);">0:00</div><div><span style="color:rgba(242,241,236,0.55);">Poor people stay poor because they want a </span><span class="gl-red" style="border-radius:8px;padding:1px 9px 4px;font-weight:600;color:#fff;">fast way to get rich</span></div></div>
+      <div style="display:flex;gap:28px;align-items:baseline;"><div style="width:96px;font-size:23px;color:rgba(242,241,236,0.42);">0:02</div><div><span class="gl-ink" style="border-radius:8px;padding:1px 9px 4px;font-weight:600;color:#141210;">the richest people that I know</span><span style="color:rgba(242,241,236,0.55);"> pick one of these </span><span class="gl-blue" style="border-radius:8px;padding:1px 9px 4px;font-weight:600;color:#fff;">four paths</span></div></div>
+    </div>
+  </div>
+  <div class="vig"></div>
+</div></div>
+</div></div>
+
+<script>
+/* same-height video cards (Daniel, 23 Nov 2026): a one-line title leaves the meta line straight under it, like YouTube,
+   and the missing line's height is added below the meta. Runs before the glass lensing measures the cards. */
+(function(){
+  function fit(){document.querySelectorAll(".vcard .vt").forEach(function(t){
+    var m=t.closest(".meta"); if(!m) return;
+    if(m.dataset.pb===undefined) m.dataset.pb=parseFloat(getComputedStyle(m).paddingBottom)||0;
+    var cs=getComputedStyle(t), lh=parseFloat(cs.lineHeight); if(isNaN(lh)) lh=1.3*parseFloat(cs.fontSize);
+    var n=parseInt(cs.webkitLineClamp||cs.getPropertyValue("-webkit-line-clamp"))||2;  /* a card may allow 3 lines */
+    m.style.paddingBottom=(+m.dataset.pb+Math.max(0,n*lh-t.offsetHeight))+"px";});}
+  fit(); if(document.readyState!=="complete") window.addEventListener("load",fit);
+})();
+/* Liquid glass lensing. Displacement-map technique (gradient-difference map,
+   inset grey interior, three per-channel passes screen-blended) applied to
+   every .lg via backdrop-filter. Chromium only; others get frosted blur. */
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const chromium=/Chrome|Chromium|Edg/.test(navigator.userAgent)&&CSS.supports("backdrop-filter","url(#x)");
+  let defs=null,uid=0;
+  function ensure(){if(defs)return defs;const s=document.createElementNS(NS,"svg");s.setAttribute("width","0");s.setAttribute("height","0");s.setAttribute("aria-hidden","true");s.style.position="absolute";defs=document.createElementNS(NS,"defs");s.appendChild(defs);document.body.appendChild(s);return defs;}
+  function makeMap(w,h,radius,border,mapBlur){
+    const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+    let g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,"rgb(0,0,0)");g.addColorStop(1,"rgb(255,0,0)");x.fillStyle=g;x.fillRect(0,0,w,h);
+    g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,"rgb(0,0,0)");g.addColorStop(1,"rgb(0,0,255)");x.globalCompositeOperation="difference";x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.globalCompositeOperation="source-over";const inset=border*Math.min(w,h);x.filter="blur("+mapBlur+"px)";x.fillStyle="rgb(128,128,128)";x.beginPath();x.roundRect(inset,inset,w-inset*2,h-inset*2,Math.max(radius-inset,2));x.fill();x.filter="none";
+    return c.toDataURL();
+  }
+  function apply(el){
+    const o={scale:-80,chroma:14,border:0.09,mapBlur:3.5,blur:1.4,saturate:1.9};
+    if(!chromium){el.style.backdropFilter="blur(16px) saturate(1.5)";el.style.webkitBackdropFilter="blur(16px) saturate(1.5)";return;}
+    const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+    const r=parseFloat(getComputedStyle(el).borderTopLeftRadius)||0;
+    const id="lg"+(++uid);
+    const f=document.createElementNS(NS,"filter");f.setAttribute("id",id);f.setAttribute("x","0");f.setAttribute("y","0");f.setAttribute("width","100%");f.setAttribute("height","100%");f.setAttribute("color-interpolation-filters","sRGB");
+    const im=document.createElementNS(NS,"feImage");im.setAttribute("href",makeMap(w,h,Math.min(r,Math.min(w,h)/2),o.border,o.mapBlur));im.setAttribute("x","0");im.setAttribute("y","0");im.setAttribute("width",w);im.setAttribute("height",h);im.setAttribute("preserveAspectRatio","none");im.setAttribute("result","map");f.appendChild(im);
+    const keep=["1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0","0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0","0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"];
+    const scales=[o.scale,o.scale+o.chroma,o.scale+2*o.chroma];
+    for(let i=0;i<3;i++){const d=document.createElementNS(NS,"feDisplacementMap");d.setAttribute("in","SourceGraphic");d.setAttribute("in2","map");d.setAttribute("scale",scales[i]);d.setAttribute("xChannelSelector","R");d.setAttribute("yChannelSelector","B");d.setAttribute("result","d"+i);f.appendChild(d);
+      const cm=document.createElementNS(NS,"feColorMatrix");cm.setAttribute("in","d"+i);cm.setAttribute("type","matrix");cm.setAttribute("values",keep[i]);cm.setAttribute("result","c"+i);f.appendChild(cm);}
+    const b1=document.createElementNS(NS,"feBlend");b1.setAttribute("in","c0");b1.setAttribute("in2","c1");b1.setAttribute("mode","screen");b1.setAttribute("result","c01");f.appendChild(b1);
+    const b2=document.createElementNS(NS,"feBlend");b2.setAttribute("in","c01");b2.setAttribute("in2","c2");b2.setAttribute("mode","screen");f.appendChild(b2);
+    ensure().appendChild(f);
+    el.style.backdropFilter="url(#"+id+") blur("+o.blur+"px) saturate("+o.saturate+")";
+  }
+  function run(){document.querySelectorAll(".lg").forEach(apply);}
+  if(document.readyState==="complete")run();else window.addEventListener("load",run);
+})();
+(function tick(){ if (window.lucide && window.lucide.createIcons) { window.lucide.createIcons({ attrs: { 'stroke-width': 1.75, width: 26, height: 26 } }); } else { setTimeout(tick, 60); } })();
+</script>
+</body>
+</html>

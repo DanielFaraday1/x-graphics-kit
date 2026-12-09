@@ -1,0 +1,77 @@
+{
+ "special": [
+  {
+   "id": "UwMS0J2eTXE",
+   "title": "Give me 58 sec..i'll DELETE your fear of rejection",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "12M views",
+   "views": 12000000,
+   "age_txt": "1 year ago",
+   "dur": "0:58",
+   "length_s": 58,
+   "os": 36.58536585365854
+  },
+  {
+   "id": "r6zFZQm0hcc",
+   "title": "Give me 54 Seconds and I’ll Make you Dangerously Motivated",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "6.9M views",
+   "views": 6900000,
+   "age_txt": "1 year ago",
+   "dur": "0:54",
+   "length_s": 54,
+   "os": 20.62780269058296
+  },
+  {
+   "id": "Q2xs6xiW9hM",
+   "title": "Give me 59 secs... I'll delete your fear of starting",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "2M views",
+   "views": 2000000,
+   "age_txt": "8 months ago",
+   "dur": "0:59",
+   "length_s": 59,
+   "os": 6.67779632721202
+  },
+  {
+   "id": "5fHR_De7FIU",
+   "title": "Give me 51 sec..UNLOCK Your Full Potential",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "1.4M views",
+   "views": 1400000,
+   "age_txt": "1 year ago",
+   "dur": "0:51",
+   "length_s": 51,
+   "os": 5.6
+  },
+  {
+   "id": "4_urJ17Rx8s",
+   "title": "Give me 57 sec... I'll DELETE your need for perfection",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "143K views",
+   "views": 143000,
+   "age_txt": "3 weeks ago",
+   "dur": "0:58",
+   "length_s": 58,
+   "os": 0.46808510638297873
+  },
+  {
+   "id": "FK5UNNBPbgM",
+   "title": "Give me 99 secs... you'll master AI",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "117K views",
+   "views": 117000,
+   "age_txt": "10 months ago",
+   "dur": "1:39",
+   "length_s": 99,
+   "os": 0.3502994011976048
+  }
+ ],
+ "source": "examples/03 data.json, fetched 2026-10-12; pills = views / median of the 30 neighbouring uploads"
+}

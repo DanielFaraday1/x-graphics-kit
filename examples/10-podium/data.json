@@ -1,0 +1,137 @@
+{
+ "window": [
+  {
+   "id": "FtpV8-6NsJ8",
+   "title": "If I Wanted To Go From $0 to $1M in 2026, I’d Do This",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "268K views",
+   "views": 268000,
+   "age_txt": "1 year ago",
+   "dur": "15:57",
+   "length_s": 957,
+   "os": 0.8170731707317073
+  },
+  {
+   "id": "mnKyg3K1O1g",
+   "title": "If you’re ambitious but lazy, please watch this…",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "999K views",
+   "views": 999000,
+   "age_txt": "1 year ago",
+   "dur": "16:46",
+   "length_s": 1006,
+   "os": 3.0457317073170733
+  },
+  {
+   "id": "Eq8JgI3HmjI",
+   "title": "9 AI Skills You MUST Have to Become Rich in 2026",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "2.2M views",
+   "views": 2200000,
+   "age_txt": "1 year ago",
+   "dur": "19:23",
+   "length_s": 1163,
+   "os": 6.119610570236439
+  },
+  {
+   "id": "yMnbXZUqz6s",
+   "title": "$100M CEO Explains: Money Habits Keeping You Broke",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "329K views",
+   "views": 329000,
+   "age_txt": "1 year ago",
+   "dur": "16:10",
+   "length_s": 970,
+   "os": 0.8014616321559074
+  },
+  {
+   "id": "kXtC9cEwBoI",
+   "title": "8 Things I Did to Stop Wasting My Evenings After Work",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "422K views",
+   "views": 422000,
+   "age_txt": "1 year ago",
+   "dur": "11:43",
+   "length_s": 703,
+   "os": 1.1738525730180807
+  },
+  {
+   "id": "UwMS0J2eTXE",
+   "title": "Give me 58 sec..i'll DELETE your fear of rejection",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "12M views",
+   "views": 12000000,
+   "age_txt": "1 year ago",
+   "dur": "0:58",
+   "length_s": 58,
+   "os": 36.58536585365854
+  },
+  {
+   "id": "5a9f0eIVhF0",
+   "title": "Get Rich in the NEW Era of AI (2026)",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "897K views",
+   "views": 897000,
+   "age_txt": "1 year ago",
+   "dur": "18:08",
+   "length_s": 1088,
+   "os": 2.7347560975609757
+  },
+  {
+   "id": "a4WZXjJ9WSc",
+   "title": "How to Reinvent Yourself and Level Up Your Life in 2026",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "298K views",
+   "views": 298000,
+   "age_txt": "1 year ago",
+   "dur": "17:09",
+   "length_s": 1029,
+   "os": 0.8232044198895028
+  },
+  {
+   "id": "EtNFRU_OQOg",
+   "title": "How to Speak Like A Top 1% CEO",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "188K views",
+   "views": 188000,
+   "age_txt": "1 year ago",
+   "dur": "10:01",
+   "length_s": 601,
+   "os": 0.5193370165745856
+  },
+  {
+   "id": "nfzfzwaxCnc",
+   "title": "How to Survive & Get Rich in the 2026 Recession",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "65K views",
+   "views": 65000,
+   "age_txt": "1 year ago",
+   "dur": "10:02",
+   "length_s": 602,
+   "os": 0.19431988041853512
+  },
+  {
+   "id": "_BUOnc_qexo",
+   "title": "The Only Skill You Need to Make Your First $1M",
+   "channel": "",
+   "channel_id": "",
+   "views_txt": "327K views",
+   "views": 327000,
+   "age_txt": "1 year ago",
+   "dur": "18:18",
+   "length_s": 1098,
+   "os": 0.9033149171270718
+  }
+ ],
+ "source": "examples/03 data.json, fetched 2026-10-12; outlier = views / median of the 30 neighbouring uploads"
+}

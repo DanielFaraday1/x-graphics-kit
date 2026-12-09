@@ -1,0 +1,63 @@
+{
+ "video": "sL16tsGafcQ",
+ "rows": [
+  [
+   0,
+   [
+    [
+     "Poor people stay poor because they want a fast way to get rich.",
+     null
+    ]
+   ]
+  ],
+  [
+   2,
+   [
+    [
+     "the richest people that I know pick one of these ",
+     null
+    ],
+    [
+     "four paths",
+     "blue"
+    ],
+    [
+     ", play it for a decade",
+     null
+    ]
+   ]
+  ],
+  [
+   12,
+   [
+    [
+     "no president, no economy is going to make you rich. You have to do that for yourself.",
+     null
+    ]
+   ]
+  ],
+  [
+   19,
+   [
+    [
+     "how to ",
+     null
+    ],
+    [
+     "pick the right path at the right time for you",
+     "blue"
+    ]
+   ]
+  ]
+ ],
+ "questions": [
+  [
+   "Which 4 paths?",
+   5
+  ],
+  [
+   "Which path is mine?",
+   19
+  ]
+ ]
+}

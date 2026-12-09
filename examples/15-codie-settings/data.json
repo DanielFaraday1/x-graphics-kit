@@ -1,0 +1,35 @@
+{
+ "summary": {
+  "business": {
+   "count": 8,
+   "median_views": 244831.0,
+   "mean_views": 494370,
+   "median_x_channel": 0.93,
+   "median_x_local": 0.49,
+   "min": 96963,
+   "max": 1632160,
+   "above_channel_median": 3
+  },
+  "desk": {
+   "count": 47,
+   "median_views": 260496,
+   "mean_views": 377400,
+   "median_x_channel": 0.99,
+   "median_x_local": 0.96,
+   "min": 27397,
+   "max": 1019519,
+   "above_channel_median": 23
+  },
+  "street": {
+   "count": 5,
+   "median_views": 271246,
+   "mean_views": 442017,
+   "median_x_channel": 1.03,
+   "median_x_local": 1.53,
+   "min": 135892,
+   "max": 770173,
+   "above_channel_median": 4
+  }
+ },
+ "source": "queue item q450 data.json, fetched 2026-11-19; setting tagged by hand"
+}
