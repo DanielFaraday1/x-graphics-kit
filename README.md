@@ -8,7 +8,7 @@ Make AttentionLabs content graphics for X posts and articles with Claude Code: p
 ## Install (once, about 5 minutes)
 
 You need a Mac with [Google Chrome](https://www.google.com/chrome/) and
-[Claude Code](https://claude.com/claude-code), and access to this GitHub repo (ask Daniel to add you).
+[Claude Code](https://claude.com/claude-code). You don't need a GitHub account.
 
 1. Open the Terminal app and paste this, then press Enter:
 
@@ -16,8 +16,7 @@ You need a Mac with [Google Chrome](https://www.google.com/chrome/) and
    git clone https://github.com/DanielFaraday1/x-graphics-kit.git ~/x-graphics-kit
    ```
 
-   If it asks you to sign in to GitHub, sign in with the account Daniel added. If your Mac asks to install
-   "command line developer tools", click Install, wait for it, then paste the line again.
+   If your Mac asks to install "command line developer tools", click Install, wait for it, then paste the line again.
 
 2. Open the folder in Claude Code:
    - **Claude desktop app:** go to the Code tab, choose the folder `x-graphics-kit` in your home folder.
